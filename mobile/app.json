@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "ResQAI",
+    "slug": "resqai",
+    "scheme": "resqai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0C0E12",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.resqai.app"
+    },
+    "android": {
+      "package": "com.resqai.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0C0E12",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["VIBRATE"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sharing",
+      "expo-font",
+      "expo-system-ui",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#0C0E12" }],
+      ["expo-location", { "locationWhenInUsePermission": "ResQAI uses your location to find nearby hazards, safe zones and to attach it to SOS alerts." }],
+      ["expo-camera", { "cameraPermission": "ResQAI uses the camera for live fire and smoke detection and to scan building layouts.", "recordAudioAndroid": false }],
+      ["expo-image-picker", { "photosPermission": "ResQAI lets you choose floor plans and photos to analyse." }],
+      ["expo-speech-recognition", { "microphonePermission": "ResQAI uses the microphone so you can talk to the AI assistant.", "speechRecognitionPermission": "ResQAI converts your voice to text for the AI assistant." }],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}

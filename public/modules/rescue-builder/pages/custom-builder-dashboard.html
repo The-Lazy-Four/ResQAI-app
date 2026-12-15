@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ResQAI - Your Rescue Systems</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/mobile.css" />
+    <link rel="stylesheet" href="/styles/cool-ui.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0e14",
+                        "on-surface-variant": "#e4beba",
+                        "on-secondary-fixed": "#001f28",
+                        "primary": "#ffb3ae",
+                        "surface-bright": "#353940",
+                        "on-tertiary-fixed": "#2c0051",
+                        "on-primary": "#68000b",
+                        "on-primary-fixed-variant": "#930014",
+                        "surface-container-low": "#181c22",
+                        "outline": "#ab8986",
+                        "surface": "#10141a",
+                        "surface-container": "#1c2026",
+                        "outline-variant": "#5b403e",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "inverse-on-surface": "#2d3137",
+                        "surface-dim": "#10141a",
+                        "on-surface": "#dfe2eb",
+                        "surface-container-high": "#262a31",
+                        "surface-tint": "#ffb3ae",
+                        "on-tertiary-container": "#400071",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#f0dbff",
+                        "secondary": "#a6e6ff",
+                        "primary-fixed-dim": "#ffb3ae",
+                        "primary-container": "#ff5352",
+                        "surface-container-highest": "#31353c",
+                        "secondary-fixed": "#b7eaff",
+                        "on-secondary-container": "#00566b",
+                        "on-secondary": "#003543",
+                        "on-background": "#dfe2eb",
+                        "on-secondary-fixed-variant": "#004e60",
+                        "tertiary": "#ddb7ff",
+                        "background": "#10141a",
+                        "tertiary-container": "#b76dff",
+                        "on-tertiary": "#490080",
+                        "on-primary-fixed": "#410004",
+                        "primary-fixed": "#ffdad7",
+                        "secondary-fixed-dim": "#4cd6ff",
+                        "inverse-primary": "#ba1724",
+                        "on-primary-container": "#5c0008",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#14d1ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#31353c",
+                        "inverse-surface": "#dfe2eb",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glow-sm {
+            text-shadow: 0 0 10px rgba(255, 179, 174, 0.4);
+        }
+
+        .neon-border {
+            box-shadow: inset 0 0 1px 1px rgba(255, 179, 174, 0.1);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface-container-lowest text-on-surface font-body min-h-screen selection:bg-primary-container selection:text-white mobile-rescue-builder mobile-rescue-dashboard cool-ui">
+    <!-- TopNavBar Shell -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#10141a]/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)] rounded-b-[20px]">
+        <div class="flex items-center gap-4">
+            <div
+                class="text-[#ffb3ae] font-black tracking-tighter text-2xl font-headline bg-gradient-to-br from-primary-container to-primary bg-clip-text text-transparent">
+                ResQAI
+            </div>
+            <div class="h-4 w-[1px] bg-outline-variant/30 hidden md:block"></div>
+            <div class="hidden md:flex gap-6">
+                <a class="text-[#ffb3ae] font-bold glow-sm font-['Space_Grotesk'] tracking-widest uppercase text-xs transition-all hover:scale-105"
+                    href="#dashboardSummary" onclick="scrollToOverview(event)">Overview</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="jumpToNotifications()"
+                class="material-symbols-outlined text-slate-400 hover:text-primary transition-all duration-200 p-2 hover:bg-primary/10 rounded-full">notifications</button>
+            <button onclick="openBuilderSettings()"
+                class="material-symbols-outlined text-slate-400 hover:text-primary transition-all duration-200 p-2 hover:bg-primary/10 rounded-full">settings</button>
+            <button onclick="window.location.href='/pages/module-selection.html'"
+                class="bg-gradient-to-r from-primary-container to-primary text-on-primary-container px-6 py-2 rounded-lg font-headline font-bold text-xs tracking-widest uppercase flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary-container/20">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> ← Exit
+            </button>
+        </div>
+    </header>
+    <!-- SideNavBar Shell -->
+    <aside
+        class="fixed left-0 top-0 h-full z-40 pt-24 flex flex-col bg-[#10141a]/95 backdrop-blur-2xl w-64 border-r border-[#ffffff]/10 shadow-[10px_0_30px_rgba(0,0,0,0.3)] hidden lg:flex">
+        <div class="px-6 mb-10">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center overflow-hidden">
+                    <img alt="User Operational Profile"
+                        data-alt="high-tech digital avatar silhouette with glowing circuitry patterns and tactical data overlay"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL0Ah0xcCqyP1LDVo6opt0MrBEabLZf_bHg9ASdip99KzE0bXcz0vu4NkIrAA6qQm19gA1M6JPbq6fILogirfu9B_454zt16QZpuAFqCsQ5IeQDqMAvHmS4a3JPIsH4K3_QFTXYs0kB3VJYC91iE8HG2uhvSnOVC4yBeICya7EovpDV49oScHPg1RkJIoio-HmKdcORwJyJ8OpcNTuxO5JR3kg1W3OCwCkjeGOyL4rKt0oB63mPe0MqIHPgIksO9uuuv7KuAYFYzM" />
+                </div>
+                <div>
+                    <div class="text-[#ffb3ae] font-black text-sm tracking-wide font-headline">OPERATOR_01</div>
+                    <div class="text-slate-500 text-[10px] tracking-widest uppercase font-headline">LEVEL 4 ACCESS</div>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-2">
+            <a class="flex items-center gap-4 bg-gradient-to-r from-[#ff5352]/20 to-transparent text-[#ffb3ae] border-l-4 border-[#ffb3ae] py-3 px-6 mb-2 font-['Space_Grotesk'] tracking-wide uppercase text-[10px] transition-all translate-x-1"
+                href="#dashboardSummary" onclick="scrollToOverview(event)">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Overview</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-3 px-6 mb-2 hover:text-[#ddb7ff] font-['Space_Grotesk'] tracking-wide uppercase text-[10px] hover:bg-[#ffffff]/5 transition-all cursor-pointer"
+                onclick="window.location.href='/pages/sql-module.html'">
+                <span class="material-symbols-outlined">database</span>
+                <span>SQL Module</span>
+            </a>
+        </nav>
+        <div class="p-6">
+            <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/10">
+                <div class="text-[9px] text-on-surface-variant/60 uppercase tracking-[0.2em] mb-2 font-headline">System
+                    Integrity</div>
+                <div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-secondary w-3/4 shadow-[0_0_8px_rgba(20,209,255,0.4)]"></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Canvas -->
+    <main class="lg:ml-64 pt-24 min-h-screen relative px-6 pb-16 overflow-hidden">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-container/5 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div
+            class="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-secondary-container/5 rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-on-surface-variant/50 font-headline mb-3">
+                        Custom Builder Command</p>
+                    <h1 class="text-5xl md:text-6xl font-bold font-headline tracking-tighter text-white mb-4">Your
+                        Rescue Systems</h1>
+                    <p class="text-on-surface-variant text-lg font-light max-w-2xl">AI-created systems from the builder
+                        appear here, ready to reopen, manage, and extend.</p>
+                </div>
+                <div class="flex gap-4">
+                    <button
+                        onclick="window.location.href='/modules/rescue-builder/pages/custom-builder-org-select.html'"
+                        class="px-6 py-3 rounded-lg border border-white/10 bg-white/5 text-on-surface font-headline text-xs tracking-widest uppercase hover:bg-white/10 transition-all">Choose
+                        Type</button>
+                    <button onclick="handleCreateSystem()"
+                        class="px-6 py-3 rounded-lg bg-gradient-to-r from-primary-container to-primary text-on-primary-container font-headline font-bold text-xs tracking-widest uppercase hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary-container/20">Create
+                        New System</button>
+                </div>
+            </div>
+
+            <div id="dashboardSummary" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="p-4 bg-surface-container-low/70 border border-outline-variant/10 rounded-lg">
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-on-surface-variant/50 mb-2 font-headline">
+                        Systems</div>
+                    <div id="summarySystems" class="text-3xl font-headline font-bold text-white">0</div>
+                </div>
+                <div class="p-4 bg-surface-container-low/70 border border-outline-variant/10 rounded-lg">
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-on-surface-variant/50 mb-2 font-headline">
+                        Active</div>
+                    <div id="summaryActive" class="text-3xl font-headline font-bold text-emerald-300">0</div>
+                </div>
+                <div class="p-4 bg-surface-container-low/70 border border-outline-variant/10 rounded-lg">
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-on-surface-variant/50 mb-2 font-headline">
+                        Last Created</div>
+                    <div id="summaryRecent" class="text-lg font-headline font-bold text-white">None yet</div>
+                </div>
+            </div>
+
+            <div id="systemsList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </div>
+    </main>
+    <!-- Decorative Corner Accents -->
+    <div class="fixed top-0 right-0 w-32 h-32 pointer-events-none opacity-20">
+        <svg class="w-full h-full fill-none stroke-outline-variant" viewbox="0 0 100 100">
+            <path d="M100 0 L100 100 L0 100" stroke-dasharray="2 2" stroke-width="0.5"></path>
+            <circle cx="100" cy="0" r="10" stroke-width="0.5"></circle>
+        </svg>
+    </div>
+    <script>
+        const STORAGE_KEY = 'resqai_custom_systems';
+        const API_BASE = '/api/custom-system';
+
+        const TYPE_META = {
+            school: { label: 'Educational Institution', accent: 'from-sky-500/20 to-sky-400/5', border: 'border-sky-400/30', badge: 'bg-sky-500/10 text-sky-300 border-sky-400/30', icon: 'school' },
+            hospital: { label: 'Healthcare Facility', accent: 'from-emerald-500/20 to-emerald-400/5', border: 'border-emerald-400/30', badge: 'bg-emerald-500/10 text-emerald-300 border-emerald-400/30', icon: 'local_hospital' },
+            hostel: { label: 'Hotel / Resort', accent: 'from-fuchsia-500/20 to-fuchsia-400/5', border: 'border-fuchsia-400/30', badge: 'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-400/30', icon: 'apartment' },
+            college: { label: 'University / College', accent: 'from-violet-500/20 to-violet-400/5', border: 'border-violet-400/30', badge: 'bg-violet-500/10 text-violet-300 border-violet-400/30', icon: 'school' },
+            restaurant: { label: 'Restaurant / Cafe', accent: 'from-amber-500/20 to-amber-400/5', border: 'border-amber-400/30', badge: 'bg-amber-500/10 text-amber-300 border-amber-400/30', icon: 'restaurant' },
+            other: { label: 'Custom Organization', accent: 'from-cyan-500/20 to-cyan-400/5', border: 'border-cyan-400/30', badge: 'bg-cyan-500/10 text-cyan-300 border-cyan-400/30', icon: 'settings' },
+            custom: { label: 'Custom Organization', accent: 'from-cyan-500/20 to-cyan-400/5', border: 'border-cyan-400/30', badge: 'bg-cyan-500/10 text-cyan-300 border-cyan-400/30', icon: 'settings' }
+        };
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getMeta(type) {
+            return TYPE_META[type] || TYPE_META.custom;
+        }
+
+        function getStoredSystems() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (error) {
+                console.warn('Failed to parse stored systems:', error);
+                return [];
+            }
+        }
+
+        async function getApiSystems() {
+            try {
+                const token = localStorage.getItem('auth-token') || localStorage.getItem('resqai_token') || '';
+                const response = await fetch(`${API_BASE}/user/list`, {
+                    headers: token ? { Authorization: `Bearer ${token}` } : {}
+                });
+                if (!response.ok) return [];
+                const data = await response.json();
+                return Array.isArray(data.systems) ? data.systems : [];
+            } catch (error) {
+                console.warn('Failed to fetch API systems:', error);
+                return [];
+            }
+        }
+
+        function normalizeStoredSystem(system) {
+            const type = (system.data && system.data.organizationType) || system.type || system.organizationType || 'custom';
+            const staff = (system.data && system.data.staff) || system.staff || [];
+            const risks = (system.data && system.data.riskTypes) || system.riskTypes || [];
+            const location = (system.data && system.data.location) || system.location || 'Location pending';
+
+            return {
+                systemID: system.systemID || system.id,
+                systemCode: system.systemCode || system.system_code || '',
+                name: (system.data && system.data.organizationName) || system.name || system.organizationName || 'Unnamed System',
+                type,
+                location,
+                staffCount: Array.isArray(staff) ? staff.length : 0,
+                riskCount: Array.isArray(risks) ? risks.length : 0,
+                alertsCount: system.alertsCount || 0,
+                status: system.status || 'active',
+                createdAt: system.createdAt || system.created_at || new Date().toISOString(),
+                lastUpdated: system.lastUpdated || system.updated_at || system.createdAt || system.created_at || new Date().toISOString()
+            };
+        }
+
+        function normalizeApiSystem(system) {
+            return {
+                systemID: system.id,
+                systemCode: system.system_code || '',
+                name: system.organization_name || system.organizationName || 'Unnamed System',
+                type: system.organization_type || system.organizationType || 'custom',
+                location: system.location || 'Location pending',
+                staffCount: 0,
+                riskCount: 0,
+                alertsCount: 0,
+                status: system.status || 'active',
+                createdAt: system.created_at || new Date().toISOString(),
+                lastUpdated: system.created_at || new Date().toISOString()
+            };
+        }
+
+        async function loadSystems() {
+            const storedSystems = getStoredSystems().map(normalizeStoredSystem);
+            const apiSystems = (await getApiSystems()).map(normalizeApiSystem);
+            const merged = new Map();
+
+            storedSystems.forEach((system) => merged.set(system.systemID, system));
+            apiSystems.forEach((system) => {
+                const existing = merged.get(system.systemID);
+                merged.set(system.systemID, existing ? { ...system, ...existing } : system);
+            });
+
+            const systems = Array.from(merged.values()).sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated));
+            renderDashboard(systems);
+        }
+
+        function renderDashboard(systems) {
+            document.getElementById('summarySystems').textContent = String(systems.length);
+            document.getElementById('summaryActive').textContent = String(systems.filter((s) => s.status !== 'archived').length);
+            document.getElementById('summaryRecent').textContent = systems[0] ? systems[0].name : 'None yet';
+
+            const container = document.getElementById('systemsList');
+            if (!systems.length) {
+                container.innerHTML = `
+                <div class="md:col-span-2 xl:col-span-3 bg-surface-container-low/40 backdrop-blur-xl border border-outline-variant/20 rounded-lg p-12 text-center shadow-2xl">
+                    <div class="w-24 h-24 rounded-2xl bg-surface-container-high mx-auto flex items-center justify-center mb-8 border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-5xl text-primary">description</span>
+                    </div>
+                    <h2 class="text-2xl font-headline font-bold text-white mb-2">No Systems Yet</h2>
+                    <p class="text-on-surface-variant/70 mb-10 max-w-xs mx-auto">Create your first rescue system to begin monitoring operational parameters and automating alerts.</p>
+                    <button onclick="handleCreateSystem()" class="px-8 py-4 rounded-lg bg-gradient-to-br from-primary-container to-primary text-on-primary font-headline font-bold tracking-widest uppercase hover:scale-105 active:scale-95 transition-all shadow-[0_10px_40px_-10px_rgba(255,83,82,0.5)]">Create New System</button>
+                </div>
+            `;
+                return;
+            }
+
+            container.innerHTML = systems.map((system) => {
+                const meta = getMeta(system.type);
+                const updated = new Date(system.lastUpdated).toLocaleString();
+                return `
+                <article class="relative overflow-hidden rounded-2xl border ${meta.border} bg-surface-container-low/70 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+                    <div class="absolute inset-0 bg-gradient-to-br ${meta.accent} pointer-events-none"></div>
+                    <div class="relative p-6">
+                        <div class="flex items-start justify-between gap-4 mb-8">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border ${meta.badge} text-[11px] font-headline uppercase tracking-[0.18em]">
+                                <span class="material-symbols-outlined text-sm">${meta.icon}</span>
+                                <span>${escapeHtml(meta.label)}</span>
+                            </div>
+                            <span class="w-3 h-3 rounded-full ${system.status === 'active' ? 'bg-emerald-400' : 'bg-amber-400'} shadow-[0_0_14px_currentColor]"></span>
+                        </div>
+
+                        <h2 class="text-2xl font-headline font-bold text-white mb-3">${escapeHtml(system.name)}</h2>
+                        <p class="text-on-surface-variant mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                            <span>${escapeHtml(system.location)}</span>
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="rounded-lg border border-white/5 bg-black/10 p-3">
+                                <div class="text-on-surface-variant/60 text-[11px] uppercase tracking-[0.18em] mb-1">Staff</div>
+                                <div class="text-white font-headline font-bold">${system.staffCount}</div>
+                            </div>
+                            <div class="rounded-lg border border-white/5 bg-black/10 p-3">
+                                <div class="text-on-surface-variant/60 text-[11px] uppercase tracking-[0.18em] mb-1">Risks</div>
+                                <div class="text-white font-headline font-bold">${system.riskCount}</div>
+                            </div>
+                            <div class="rounded-lg border border-white/5 bg-black/10 p-3">
+                                <div class="text-on-surface-variant/60 text-[11px] uppercase tracking-[0.18em] mb-1">Alerts</div>
+                                <div class="text-white font-headline font-bold">${system.alertsCount}</div>
+                            </div>
+                            <div class="rounded-lg border border-white/5 bg-black/10 p-3">
+                                <div class="text-on-surface-variant/60 text-[11px] uppercase tracking-[0.18em] mb-1">Status</div>
+                                <div class="text-white font-headline font-bold capitalize">${escapeHtml(system.status)}</div>
+                            </div>
+                        </div>
+
+                        ${system.systemCode ? `<div class="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg bg-black/20 border border-white/5">
+                            <span class="material-symbols-outlined text-sm text-primary">qr_code_2</span>
+                            <span class="text-primary font-mono font-bold text-xs tracking-wider">${escapeHtml(system.systemCode)}</span>
+                            <span class="text-slate-600 text-[10px] ml-auto">Public Code</span>
+                        </div>` : ''}
+
+                        <p class="text-[11px] text-on-surface-variant/50 mb-4">Last updated: ${escapeHtml(updated)}</p>
+
+                        <div class="flex gap-2">
+                            <button onclick="openSystem('${escapeHtml(system.systemID)}')" class="flex-1 px-4 py-3 rounded-lg bg-gradient-to-r from-primary-container to-primary text-on-primary font-headline font-bold text-xs tracking-widest uppercase hover:scale-[1.02] active:scale-95 transition-all">Open</button>
+                            <button onclick="showShareModal('${escapeHtml(system.systemCode)}', '${escapeHtml(system.name)}')" class="px-4 py-3 rounded-lg border border-secondary/30 bg-secondary/5 text-secondary font-headline font-bold text-xs tracking-widest uppercase hover:bg-secondary/10 transition-all" title="Share system access"><span class="material-symbols-outlined text-sm">share</span></button>
+                            <button onclick="deleteSystem('${escapeHtml(system.systemID)}')" class="px-4 py-3 rounded-lg border border-rose-500/30 bg-rose-500/5 text-rose-200 font-headline font-bold text-xs tracking-widest uppercase hover:bg-rose-500/10 transition-all">Delete</button>
+                        </div>
+                    </div>
+                </article>
+            `;
+            }).join('');
+        }
+
+        function openSystem(systemID) {
+            localStorage.setItem('active_system_id', systemID);
+            window.location.href = `/modules/rescue-builder/pages/admin-panel.html?systemID=${encodeURIComponent(systemID)}`;
+        }
+
+        // Show share modal with QR code and public link
+        async function showShareModal(systemCode, systemName) {
+            if (!systemCode) {
+                // Show toast instead of alert
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 18px;background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);color:#fb923c;border-radius:8px;z-index:9999;';
+                toast.textContent = '⚠️ This system has no public code yet';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+                return;
+            }
+            const publicLink = `${window.location.origin}/s/${systemCode}`;
+
+            // Create modal overlay
+            const overlay = document.createElement('div');
+            overlay.id = 'share-modal-overlay';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s ease';
+            overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+
+            const modal = document.createElement('div');
+            modal.style.cssText = 'background:#1c2026;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:40px;max-width:420px;width:90%;text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)';
+
+            // Generate QR code via API
+            let qrHtml = '<div style="width:200px;height:200px;margin:0 auto 16px;background:rgba(255,255,255,0.05);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px">Loading QR...</div>';
+
+            modal.innerHTML = `
+                <button onclick="this.closest('#share-modal-overlay').remove()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#64748b;cursor:pointer;font-size:20px">&times;</button>
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#64748b;font-family:'Space Grotesk';font-weight:700;margin-bottom:8px">Share System Access</div>
+                <h3 style="color:#fff;font-family:'Space Grotesk';font-weight:800;font-size:20px;margin-bottom:4px">${escapeHtml(systemName)}</h3>
+                <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,83,82,0.1);border:1px solid rgba(255,83,82,0.25);border-radius:8px;padding:6px 14px;margin-bottom:20px">
+                    <span class="material-symbols-outlined" style="font-size:16px;color:#ff5352">qr_code_2</span>
+                    <span style="color:#ffb3ae;font-family:monospace;font-weight:700;font-size:14px;letter-spacing:0.1em">${escapeHtml(systemCode)}</span>
+                </div>
+                <div id="qr-container">${qrHtml}</div>
+                <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+                    <input id="share-link-input" value="${publicLink}" readonly style="flex:1;background:none;border:none;color:#a6e6ff;font-size:12px;font-family:monospace;outline:none" />
+                    <button onclick="navigator.clipboard.writeText('${publicLink}');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)" style="background:rgba(166,230,255,0.1);border:1px solid rgba(166,230,255,0.25);border-radius:6px;padding:5px 12px;color:#a6e6ff;font-size:11px;font-weight:700;cursor:pointer;font-family:'Space Grotesk';text-transform:uppercase;letter-spacing:0.1em">Copy</button>
+                </div>
+                <p style="color:#475569;font-size:11px">Anyone with this link or QR code can access your system.<br>No login required for users.</p>
+            `;
+            overlay.appendChild(modal);
+            document.body.appendChild(overlay);
+
+            // Fetch QR from create endpoint (we need to generate it client-side)
+            try {
+                const resp = await fetch(`${API_BASE}/code/${systemCode}`);
+                if (resp.ok) {
+                    // Generate QR client-side using a canvas
+                    const qrContainer = document.getElementById('qr-container');
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 200; canvas.height = 200;
+                    canvas.style.cssText = 'border-radius:12px;margin:0 auto 16px;display:block;background:#0a0e14;padding:8px';
+                    qrContainer.innerHTML = '';
+                    // Simple QR placeholder — real QR is generated server-side
+                    const img = document.createElement('img');
+                    img.style.cssText = 'width:200px;height:200px;border-radius:12px;margin:0 auto 16px;display:block';
+                    // Use a free QR API as fallback
+                    img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(publicLink)}&bgcolor=0a0e14&color=ff5352`;
+                    img.alt = 'QR Code for ' + systemCode;
+                    qrContainer.innerHTML = '';
+                    qrContainer.appendChild(img);
+                }
+            } catch (e) { console.warn('QR load error:', e); }
+        }
+
+        function scrollToOverview(event) {
+            event.preventDefault();
+            document.getElementById('dashboardSummary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function jumpToNotifications() {
+            document.getElementById('dashboardSummary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openBuilderSettings() {
+            window.location.href = '/modules/rescue-builder/pages/custom-builder-org-select.html';
+        }
+
+        async function deleteSystem(systemID) {
+            try {
+                // Delete from database via API
+                const resp = await fetch(`${API_BASE}/${systemID}`, { method: 'DELETE' });
+                const data = await resp.json();
+
+                if (!resp.ok || !data.success) {
+                    console.error('Failed to delete:', data.error);
+                    // Show toast notification instead of alert
+                    const toast = document.createElement('div');
+                    toast.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 18px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:8px;z-index:9999;';
+                    toast.textContent = '❌ Failed to delete system';
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                    return;
+                }
+
+                // Also remove from localStorage
+                const systems = getStoredSystems().filter((s) => (s.systemID || s.id) !== systemID);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(systems));
+
+                // Show success toast
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 18px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#4ade80;border-radius:8px;z-index:9999;';
+                toast.textContent = '✅ System deleted successfully';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+
+                // Reload the system list
+                loadSystems();
+            } catch (error) {
+                console.error('Delete failed:', error);
+                // Show error toast
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 18px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:8px;z-index:9999;';
+                toast.textContent = '❌ Network error while deleting system';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadSystems);
+    </script>
+
+    <!-- Auth guard for Create System (Google login) -->
+    <script type="module">
+        import { requireAuthForCreate, getAdminId } from '/js/auth/createSystemAuth.js';
+
+        // Expose to global scope so inline onclick can call it
+        window.handleCreateSystem = async function () {
+            const allowed = await requireAuthForCreate();
+            if (allowed) {
+                // User is authenticated — proceed to org select
+                window.location.href = '/modules/rescue-builder/pages/custom-builder-org-select.html';
+            }
+            // If not allowed, loginWithGoogle already redirected to Google
+        };
+
+        // Make admin ID available globally for system creation
+        window.getAdminId = getAdminId;
+    </script>
+    <script src="/scripts/mobile-ui.js" defer></script>
+</body>
+
+</html>

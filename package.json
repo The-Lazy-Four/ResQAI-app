@@ -1,0 +1,40 @@
+{
+    "name": "resqai",
+    "version": "1.0.0",
+    "description": "Emergency Intelligence AI System - Real-time Crisis Detection & Response",
+    "main": "src/server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node -r dotenv/config src/server.js",
+        "dev": "node -r dotenv/config --watch src/server.js",
+        "init-db": "node src/db/init.js"
+    },
+    "keywords": [
+        "ai",
+        "emergency",
+        "crisis response",
+        "real-time",
+        "detection"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "dependencies": {
+        "@google/generative-ai": "^0.7.0",
+        "axios": "^1.15.0",
+        "bcryptjs": "^2.4.3",
+        "body-parser": "^1.20.2",
+        "cors": "^2.8.6",
+        "dotenv": "^16.6.1",
+        "express": "^4.22.1",
+        "groq-sdk": "^1.1.2",
+        "jsonwebtoken": "^9.0.2",
+        "mysql2": "^3.6.5",
+        "qrcode": "^1.5.4",
+        "socket.io": "^4.8.3",
+        "sqlite3": "^5.1.6",
+        "uuid": "^9.0.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.1"
+    }
+}

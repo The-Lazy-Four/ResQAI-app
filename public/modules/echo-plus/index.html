@@ -1,0 +1,3860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECHO+ — AI Emergency Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hotel-safe.css" />
+  <link rel="stylesheet" href="/styles/mobile.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff5352'/><text y='.9em' font-size='80' x='10'>E</text></svg>" />
+  <style>
+    @keyframes chatSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes chatPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25);
+      }
+    }
+
+    .chat-msg-wrap {
+      display: flex;
+      margin-bottom: 12px;
+    }
+
+    .chat-feed {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-panel-input:focus {
+      outline: none;
+      border-color: #ff6f61;
+    }
+
+    /* ═══ AI CCTV SURVEILLANCE — embedded in admin-main ═══ */
+    .cctv-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cctv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cctv-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cctv-ctrl {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cctv-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      transition: all .2s;
+    }
+
+    .cctv-btn-add {
+      background: rgba(0, 212, 255, .12);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, .3);
+    }
+
+    .cctv-btn-add:hover {
+      background: rgba(0, 212, 255, .22);
+    }
+
+    .cctv-btn-siren {
+      background: rgba(255, 0, 67, .12);
+      color: #ff0043;
+      border: 1px solid rgba(255, 0, 67, .3);
+    }
+
+    .cctv-btn-siren:hover {
+      background: rgba(255, 0, 67, .22);
+    }
+
+    .cctv-btn-siren.on {
+      background: #ff0043;
+      color: #fff;
+      animation: cctvSirenPulse 1s infinite;
+    }
+
+    @keyframes cctvSirenPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 67, .5)
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(255, 0, 67, 0)
+      }
+    }
+
+    .cctv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .cctv-tile {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color .3s, box-shadow .3s;
+    }
+
+    .cctv-tile.fire-alert {
+      border-color: #ff4500;
+      box-shadow: 0 0 18px rgba(255, 69, 0, .4);
+    }
+
+    .cctv-tile.smoke-alert {
+      border-color: #ff9900;
+      box-shadow: 0 0 18px rgba(255, 153, 0, .35);
+    }
+
+    .cctv-tile-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .cctv-cam-name {
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cctv-rec {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff0043;
+      animation: cctvRec 1.2s infinite;
+    }
+
+    @keyframes cctvRec {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .cctv-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    .cctv-badge-normal {
+      background: rgba(0, 255, 135, .12);
+      color: #00ff87;
+      border: 1px solid rgba(0, 255, 135, .25);
+    }
+
+    .cctv-badge-fire {
+      background: rgba(255, 69, 0, .2);
+      color: #ff4500;
+      border: 1px solid rgba(255, 69, 0, .5);
+      animation: cctvFlash .5s infinite alternate;
+    }
+
+    .cctv-badge-smoke {
+      background: rgba(255, 153, 0, .18);
+      color: #ff9900;
+      border: 1px solid rgba(255, 153, 0, .45);
+      animation: cctvFlash .7s infinite alternate;
+    }
+
+    @keyframes cctvFlash {
+      from {
+        opacity: .6
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .cctv-feed {
+      position: relative;
+      background: #000;
+      height: clamp(260px, 30vw, 420px);
+    }
+
+    .cctv-feed video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    .cctv-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 14, 39, .78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #7986cb;
+      z-index: 5;
+    }
+
+    .cctv-bar-wrap {
+      padding: 6px 10px;
+    }
+
+    .cctv-bar-lbls {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .cctv-bar-track {
+      height: 4px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .cctv-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #00ff87;
+      border-radius: 3px;
+      transition: width .3s;
+    }
+
+    .cctv-bar-fill.orange {
+      background: #ff9900;
+    }
+
+    .cctv-bar-fill.red {
+      background: #ff4500;
+    }
+
+    /* ── AI SCAN LINE ── */
+    .cctv-scan-line {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 45%, rgba(0, 212, 255, 0.15) 50%, transparent 55%);
+      background-size: 100% 20px;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0.35;
+      animation: cctv-scan-move 4s linear infinite;
+    }
+
+    @keyframes cctv-scan-move {
+      from {
+        transform: translateY(-100%);
+      }
+
+      to {
+        transform: translateY(100%);
+      }
+    }
+
+    .cctv-fps-badge {
+      position: absolute;
+      top: 0.4rem;
+      right: 0.5rem;
+      font-family: monospace;
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.3);
+      z-index: 6;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .cctv-add-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 150px;
+      border: 2px dashed rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      cursor: pointer;
+      color: #6b7280;
+      transition: all .2s;
+      font-size: 12px;
+    }
+
+    .cctv-add-tile:hover {
+      border-color: #00d4ff;
+      color: #00d4ff;
+      background: rgba(0, 212, 255, .04);
+    }
+
+    .cctv-add-tile i {
+      font-size: 1.6rem;
+    }
+
+    .cctv-stats {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cctv-stat {
+      flex: 1;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .cctv-stat-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #00d4ff;
+    }
+
+    .cctv-stat-val.fire {
+      color: #ff4500;
+    }
+
+    .cctv-stat-val.smoke {
+      color: #ff9900;
+    }
+
+    .cctv-stat-lbl {
+      font-size: 9px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-top: 2px;
+    }
+
+    .cctv-incident-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 180px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .cctv-inc-item {
+      display: flex;
+      gap: 8px;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, .02);
+      border-left: 3px solid rgba(255, 255, 255, .1);
+      border-radius: 5px;
+      align-items: flex-start;
+    }
+
+    .cctv-inc-item.fire {
+      border-color: #ff4500;
+    }
+
+    .cctv-inc-item.smoke {
+      border-color: #ff9900;
+    }
+
+    .cctv-inc-type {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cctv-inc-meta {
+      font-size: 10px;
+      color: #6b7280;
+    }
+
+    .cctv-inc-conf {
+      font-size: 10px;
+      color: #00d4ff;
+    }
+
+    .cctv-ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(0, 212, 255, .1);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, .25);
+    }
+
+    .cctv-ai-pill.ready {
+      background: rgba(0, 255, 135, .1);
+      color: #00ff87;
+      border-color: rgba(0, 255, 135, .3);
+    }
+
+    .cctv-ai-pill.error {
+      background: rgba(255, 0, 67, .1);
+      color: #ff0043;
+      border-color: rgba(255, 0, 67, .3);
+    }
+
+    #cctvSnapshotModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, .88);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #cctvSnapshotModal.open {
+      display: flex;
+    }
+
+    .cctv-snap-box {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 520px;
+      width: 92vw;
+      position: relative;
+    }
+
+    .cctv-snap-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .cctv-snap-box img {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .cctv-siren-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(255, 0, 67, .08);
+      border: 1px solid rgba(255, 0, 67, .2);
+      border-radius: 8px;
+    }
+
+    .cctv-siren-status {
+      font-size: 11px;
+      color: #ff0043;
+      font-weight: 700;
+    }
+
+    .cctv-threshold-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .cctv-thr {
+      background: rgba(255, 255, 255, .03);
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cctv-thr-lbl {
+      font-size: 9px;
+      color: #6b7280;
+    }
+
+    .cctv-thr-val {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .cctv-thr-val.fire {
+      color: #ff4500;
+    }
+
+    .cctv-thr-val.smoke {
+      color: #ff9900;
+    }
+
+    .cctv-thr-val.blue {
+      color: #00d4ff;
+    }
+
+    .cctv-thr-val.amber {
+      color: #f59e0b;
+    }
+
+    /* ═══ SEISMIC MONITOR ═══ */
+    .seismic-section {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seismic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seismic-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text1, #e2e8f0);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seismic-ws-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 3px 9px;
+    }
+
+    .seismic-ws-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #475569;
+      transition: background .4s;
+    }
+
+    .seismic-ws-dot.pulse {
+      background: #22c55e;
+      animation: seismicPulse 1.2s infinite;
+    }
+
+    @keyframes seismicPulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .4
+      }
+    }
+
+    .seismic-ws-pill.connected {
+      color: #22c55e;
+      border-color: rgba(34, 197, 94, .3);
+    }
+
+    .seismic-ws-pill.error {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, .3);
+    }
+
+    .seismic-location {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .seismic-alert-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: none;
+    }
+
+    .seismic-alert-box.show {
+      display: block;
+    }
+
+    .seismic-alert-box.low {
+      border-color: rgba(234, 179, 8, .4);
+      background: rgba(234, 179, 8, .05);
+    }
+
+    .seismic-alert-box.medium {
+      border-color: rgba(249, 115, 22, .4);
+      background: rgba(249, 115, 22, .06);
+    }
+
+    .seismic-alert-box.high {
+      border-color: rgba(239, 68, 68, .5);
+      background: rgba(239, 68, 68, .08);
+      animation: seismicShake .25s 3;
+    }
+
+    @keyframes seismicShake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      25% {
+        transform: translateX(-4px)
+      }
+
+      75% {
+        transform: translateX(4px)
+      }
+    }
+
+    .seismic-alert-mag {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #f97316;
+      line-height: 1;
+    }
+
+    .seismic-alert-loc {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 2px;
+    }
+
+    .seismic-alert-meta {
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    .seismic-alert-dist {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .seismic-alert-level {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(249, 115, 22, .2);
+      color: #f97316;
+      letter-spacing: .5px;
+    }
+
+    .seismic-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .seismic-feed-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+    }
+
+    .seismic-feed-empty {
+      font-size: 11px;
+      color: #475569;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .seismic-feed-item {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 10px;
+    }
+
+    .seismic-feed-mag {
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .seismic-feed-mag.low {
+      color: #22c55e;
+    }
+
+    .seismic-feed-mag.medium {
+      color: #f59e0b;
+    }
+
+    .seismic-feed-mag.high {
+      color: #ef4444;
+    }
+
+    .seismic-feed-loc {
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seismic-feed-time {
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .cctv-stat-val.weapon {
+      color: #ff4444;
+    }
+
+    /* ══════════════════════════════════════════
+       ENHANCED UI — ResQAI Threat Detection Hub
+       ══════════════════════════════════════════ */
+
+    /* Detection hub section header */
+    .det-hub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 0;
+    }
+
+    .det-hub-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .det-hub-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00ff87;
+      animation: liveBlip 1.4s ease-in-out infinite;
+      box-shadow: 0 0 6px #00ff87;
+    }
+
+    @keyframes liveBlip {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .3;
+        transform: scale(.7)
+      }
+    }
+
+    /* Threat type badges */
+    .threat-type-bar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      flex-wrap: wrap;
+    }
+
+    .threat-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      border: 1px solid;
+      cursor: default;
+      transition: all .2s;
+    }
+
+    .threat-chip.fire {
+      background: rgba(255, 69, 0, .12);
+      color: #ff6030;
+      border-color: rgba(255, 69, 0, .35);
+    }
+
+    .threat-chip.smoke {
+      background: rgba(255, 153, 0, .1);
+      color: #ffaa00;
+      border-color: rgba(255, 153, 0, .3);
+    }
+
+    .threat-chip.weapon {
+      background: rgba(255, 30, 30, .12);
+      color: #ff4444;
+      border-color: rgba(255, 30, 30, .35);
+    }
+
+    .threat-chip.quake {
+      background: rgba(249, 115, 22, .1);
+      color: #f97316;
+      border-color: rgba(249, 115, 22, .3);
+    }
+
+    .threat-chip.active {
+      animation: chipPulse .8s ease-in-out infinite alternate;
+    }
+
+    @keyframes chipPulse {
+      from {
+        opacity: .7
+      }
+
+      to {
+        opacity: 1;
+        filter: brightness(1.3)
+      }
+    }
+
+    /* Master siren button — BIG, loud, obvious */
+    .master-siren-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      border: 2px solid rgba(255, 0, 67, .5);
+      background: rgba(255, 0, 67, .1);
+      color: #ff0043;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all .2s;
+    }
+
+    .master-siren-btn:hover {
+      background: rgba(255, 0, 67, .2);
+    }
+
+    .master-siren-btn.on {
+      background: #ff0043;
+      color: #fff;
+      border-color: #ff0043;
+      animation: masterSirenFlash .6s infinite alternate;
+      box-shadow: 0 0 24px rgba(255, 0, 67, .6), 0 0 48px rgba(255, 0, 67, .3);
+    }
+
+    @keyframes masterSirenFlash {
+      from {
+        box-shadow: 0 0 16px rgba(255, 0, 67, .5)
+      }
+
+      to {
+        box-shadow: 0 0 32px rgba(255, 0, 67, .9)
+      }
+    }
+
+    /* Enhanced CCTV card */
+    .cctv-ai-card {
+      border-top: 2px solid rgba(0, 212, 255, .2) !important;
+    }
+
+    /* Seismic section enhancements */
+    .seismic-section {
+      border-top: 2px solid rgba(249, 115, 22, .2) !important;
+      background: linear-gradient(180deg, rgba(249, 115, 22, .03) 0%, transparent 60%);
+    }
+
+    .seismic-title {
+      font-size: 12px !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Weapon section visual enhancements */
+    .cctv-inc-item.suspicious {
+      border-left: 3px solid #ff2020 !important;
+      background: rgba(255, 20, 20, .06);
+    }
+
+    /* Status system banner enhanced */
+    .system-status-banner {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px !important;
+      letter-spacing: .1em;
+    }
+
+    /* Alert overlay for weapon detection */
+    @keyframes weaponFlash {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 0 12px rgba(255, 0, 0, .4);
+      }
+    }
+
+    .cctv-tile.weapon-alert {
+      border-color: #ff2020 !important;
+      animation: weaponFlash .5s infinite;
+    }
+
+    /* Siren ring animation on detection */
+    @keyframes sirenRingOut {
+      0% {
+        transform: scale(1);
+        opacity: .8;
+      }
+
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    .siren-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #ff0043;
+      top: 20px;
+      right: 80px;
+      animation: sirenRingOut .7s ease-out forwards;
+    }
+
+    /* Scrollbar polish */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, .03);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .12);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, .2);
+    }
+
+    /* ═══ CAMERA PERMISSION TOAST ═══ */
+    #camPermToast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: auto;
+      transform: none;
+      background: linear-gradient(135deg, #1a2535, #0d1520);
+      border: 1px solid rgba(239, 68, 68, .45);
+      border-left: 3px solid #ef4444;
+      color: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: inherit;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .55);
+      z-index: 99999;
+      display: none;
+      width: 280px;
+      animation: camToastSlide .3s ease;
+    }
+
+    @keyframes camToastSlide {
+      from {
+        opacity: 0;
+        transform: translateX(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0)
+      }
+    }
+
+    #camPermToast .ct-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    #camPermToast .ct-title {
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #camPermToast .ct-close {
+      cursor: pointer;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    #camPermToast .ct-close:hover {
+      color: #f87171;
+    }
+
+    #camPermToast .ct-sub {
+      color: #94a3b8;
+      font-size: 10px;
+      margin-bottom: 7px;
+    }
+
+    #camPermToast .ct-steps {
+      color: #cbd5e1;
+      font-size: 10px;
+      line-height: 1.9;
+      padding-left: 2px;
+    }
+
+    #camPermToast .ct-steps span {
+      display: block;
+    }
+  </style>
+  <link rel="stylesheet" href="css/mobile-responsive.css" />
+  <link rel="stylesheet" href="css/enhance.css" />
+</head>
+
+<body>
+
+  <!-- TOAST -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <!-- =====================================================
+     SCREEN 1: LANDING
+     ===================================================== -->
+  <div class="echo-screen echo-active" id="screen-landing">
+
+
+    <div class="landing-inner">
+      <div class="echo-logo">
+        <div class="echo-logo-mark">E+</div>
+        <div class="echo-logo-text">ECHO<span>+</span></div>
+      </div>
+
+      <div class="landing-badge">
+        <div class="badge-dot"></div>
+        AI Emergency Guidance System · v2.0
+      </div>
+
+      <h1 class="landing-title">Smart Safety<br />for Every Guest</h1>
+      <p class="landing-sub">Real-time emergency response powered by AI. Voice-guided evacuation. Multilingual. Built
+        for hotels.</p>
+
+      <div class="role-cards">
+        <div class="role-card guest-card" onclick="goGuest()">
+          <span class="role-arrow">›</span>
+          <span class="role-icon">🛎️</span>
+          <div class="role-name">I'm a Guest</div>
+          <div class="role-desc">Access emergency alerts, floor map, and personalized voice guidance for your room.
+          </div>
+          <div class="role-meta">Fast onboarding · Voice assist · Multi-language</div>
+          <div class="role-cta">Enter Guest Mode <span>→</span></div>
+        </div>
+        <div class="role-card admin-card" onclick="goAdmin()">
+          <span class="role-arrow">›</span>
+          <span class="role-icon">🖥️</span>
+          <div class="role-name">Admin</div>
+          <div class="role-desc">Full emergency command center. Trigger alerts, coordinate staff, monitor all floors.
+          </div>
+          <div class="role-meta">Live floor map · Staff routing · Alert orchestration</div>
+          <div class="role-cta">Open Command Center <span>→</span></div>
+        </div>
+        <div class="role-card staff-card" onclick="goStaff()">
+          <span class="role-arrow">›</span>
+          <span class="role-icon">👷</span>
+          <div class="role-name">Staff Login</div>
+          <div class="role-desc">Access your personal staff dashboard, assigned tasks, and emergency alerts for your
+            zone.</div>
+          <div class="role-meta">Personal dashboard · Zone alerts · Task tracking</div>
+          <div class="role-cta">Staff Access <span>→</span></div>
+        </div>
+      </div>
+
+      <div class="landing-metrics">
+        <div class="landing-metric-card">
+          <div class="landing-metric-value">24/7</div>
+          <div class="landing-metric-label">Monitoring</div>
+        </div>
+        <div class="landing-metric-card">
+          <div class="landing-metric-value">3s</div>
+          <div class="landing-metric-label">Avg Response</div>
+        </div>
+        <div class="landing-metric-card">
+          <div class="landing-metric-value">12+</div>
+          <div class="landing-metric-label">Language Support</div>
+        </div>
+      </div>
+
+      <div class="landing-footer">Demo — Room: 203 · Code: V3344 · Hotel: Oberoi Grand &nbsp;|&nbsp; Staff PIN e.g.:
+        <strong>STAFF-RS01</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN 2: GUEST — SELECT HOTEL
+     ===================================================== -->
+  <div class="echo-screen" id="screen-guest-select">
+    <div class="guest-header">
+      <div class="header-logo">ECHO<span>+</span></div>
+      <div class="header-nav">
+        <button class="btn-secondary" onclick="goLanding()">← Back</button>
+      </div>
+    </div>
+    <div class="guest-body">
+      <!-- Step indicator -->
+      <div class="step-indicator">
+        <div class="step-dot active">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot">3</div>
+      </div>
+
+      <div class="step-title">Find Your Hotel</div>
+      <div class="step-sub">Search by hotel name or city to get started.</div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="hotel-search" type="text" placeholder="Search hotels, cities..." />
+      </div>
+
+      <div class="hotel-list" id="hotel-list-container"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN 3: GUEST — LOGIN
+     ===================================================== -->
+  <div class="echo-screen" id="screen-guest-login">
+    <div class="guest-header">
+      <div class="header-logo">ECHO<span>+</span></div>
+      <div class="header-nav">
+        <button class="btn-secondary" onclick="goGuestSelectFromLogin()">← Back</button>
+      </div>
+    </div>
+    <div class="guest-body">
+      <div class="step-indicator">
+        <div class="step-dot done">✓</div>
+        <div class="step-line done"></div>
+        <div class="step-dot active">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot">3</div>
+      </div>
+
+      <div class="step-title">Verify Your Room</div>
+      <div class="step-sub">Enter your details to access emergency guidance.</div>
+
+      <!-- Hotel preview -->
+      <div class="hotel-preview-card">
+        <div class="hotel-preview-icon">🏨</div>
+        <div>
+          <div class="hotel-preview-name" id="login-hotel-name">Hotel</div>
+          <div class="hotel-preview-loc" id="login-hotel-loc">City</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Full Name</label>
+        <input class="form-input" id="guest-name" type="text" placeholder="e.g. Vikram Nair" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Room Number</label>
+        <input class="form-input" id="guest-room" type="text" placeholder="e.g. 203" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Secret Code</label>
+        <input class="form-input" id="guest-code" type="password" placeholder="Provided at check-in" />
+      </div>
+
+      <div class="error-msg" id="login-error"></div>
+
+      <div class="echo-mt-4">
+        <button class="btn-primary" onclick="guestLogin()">Access Emergency System →</button>
+      </div>
+
+      <div class="echo-demo-hint">
+        💡 Demo: Room <strong>203</strong> · Code <strong>V3344</strong> (Hotel: Oberoi Grand)
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN 4: GUEST DASHBOARD
+     ===================================================== -->
+  <div class="echo-screen" id="screen-guest-dashboard">
+    <div class="guest-dash-header">
+      <div>
+        <div class="gdash-brand">ECHO<span>+</span></div>
+        <div class="gdash-hotel-text" id="gdash-hotel">Hotel</div>
+      </div>
+      <div class="gdash-city-text" id="gdash-city"></div>
+      <div class="gdash-header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हि</button>
+          <button class="lang-btn" data-lang="bn" onclick="setLang('bn')">বাং</button>
+        </div>
+        <button class="btn-secondary" onclick="goLanding()">Exit</button>
+      </div>
+    </div>
+
+    <div class="guest-dash-body" id="guest-dash-body">
+      <!-- GUEST PROFILE FLOATING HEADER -->
+      <div class="guest-profile-floating">
+        <div class="profile-inner">
+          <div class="guest-avatar" id="gdash-avatar">GU</div>
+          <div class="profile-text">
+            <div class="p-name" id="gdash-guestname">Guest Name</div>
+            <div class="p-room" id="gdash-room-detail">Room — Floor —</div>
+            <div id="gdash-zone" style="display:none"></div>
+          </div>
+
+          <div class="profile-status">
+            <div class="status-label">Safety Status</div>
+            <div class="status-value safe" id="gdash-emerg-status">CLEAR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN APP LAYOUT WRAPPER -->
+      <div class="guest-app-layout">
+
+        <!-- STATUS ROW -->
+        <div class="dash-row status-row-wrap">
+          <div class="status-card-premium" id="gdash-status-card">
+            <div class="status-indicator">
+              <div class="status-dot-large"></div>
+              <div class="status-title" id="gdash-status-title">All Systems Normal</div>
+            </div>
+            <div class="status-message" id="gdash-status-msg">Welcome. No active emergencies detected in your immediate
+              zone.</div>
+          </div>
+        </div>
+
+        <!-- TICKER ROW (Live Alerts) -->
+        <div class="dash-row alert-ticker-row">
+          <div class="alert-ticker">
+            <div class="ticker-label">LIVE ALERTS <span class="notif-badge" id="guest-notif-count">0</span></div>
+            <div class="ticker-feed" id="guest-notif-feed">
+              <div class="ticker-item">Standing by for system updates...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD GRID -->
+        <div class="guest-grid-tiles">
+          <!-- AI ASSISTANCE TILE -->
+          <div class="dash-tile ai-tile instruction-card" id="ai-tile-container">
+            <div class="tile-label">
+              <span class="ai-sparkle">✦</span> AI Assistance
+              <span class="ai-dots" id="ai-think-guest" style="display:none">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+
+            <!-- STANDBY CONTENT -->
+            <div id="ai-standby-content">
+              <div class="tile-content" id="gdash-instruction">
+                Operational. Standing by. In case of emergency, follow voice commands.
+              </div>
+              <div class="tile-actions">
+                <button class="vbtn-glass" id="guest-speak-btn" onclick="startAICall()">🔊 Start Call</button>
+              </div>
+            </div>
+
+            <!-- ACTIVE CALL UI -->
+            <div id="ai-active-call-ui" style="display:none;">
+              <div class="call-overlay-inner">
+                <div class="call-wave-container">
+                  <div class="wave"></div>
+                  <div class="wave"></div>
+                  <div class="wave"></div>
+                </div>
+                <div class="call-status-wrap">
+                  <div class="call-status-label" id="aicall-status">Connecting...</div>
+                  <div class="call-duration" id="aicall-duration">00:00</div>
+                </div>
+              </div>
+              <div class="call-transcript-preview" id="gdash-call-transcript">
+                Listening for your request...
+              </div>
+              <div class="tile-actions">
+                <button class="vbtn-glass stop-btn" onclick="endAICall()">■ End Call</button>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- MAP TILE -->
+          <div class="dash-tile map-tile-compact">
+            <div class="tile-label">📍 Live Map</div>
+            <div class="mini-map-container" style="position: relative;">
+              <svg id="guest-map-svg" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg"
+                style="width:100%; border-radius: 8px; background: rgba(0,0,0,0.2);"></svg>
+              <div class="map-overlay-controls">
+                <button class="map-zoom-btn" onclick="zoomMap()" title="Zoom Map">🔍</button>
+              </div>
+            </div>
+            <div class="map-legend-compact">
+              <span class="leg-pt leg-danger"></span> Danger
+              <span class="leg-pt leg-safe"></span> Exit
+              <span class="leg-pt leg-you"></span> You
+            </div>
+          </div>
+
+          <!-- SOS GRID TILE -->
+          <div class="dash-tile sos-tile">
+            <div class="tile-label">🚨 SOS Report</div>
+            <div class="sos-grid">
+              <button class="sos-btn fire" onclick="guestTriggerEmergency('fire')"><span class="icon">🔥</span>
+                Fire</button>
+              <button class="sos-btn med" onclick="guestTriggerEmergency('medical')"><span class="icon">🏥</span>
+                Med</button>
+              <button class="sos-btn quake" onclick="guestTriggerEmergency('earthquake')"><span class="icon">🌍</span>
+                Quake</button>
+              <button class="sos-btn sec" onclick="guestTriggerEmergency('suspicious')"><span class="icon">⚠️</span>
+                Sec</button>
+            </div>
+          </div>
+
+          <!-- CHAT HUB TILE -->
+          <div class="dash-tile chat-tile-compact panel-card">
+            <div class="tile-label">💬 Chat Hub</div>
+            <div id="chat-feed-guest" class="chat-main-feed mini-feed"></div>
+            <div class="chat-input-row">
+              <button class="vbtn-glass-sq" id="chat-mic-guest" onclick="startVoiceRecording('guest')">🎤</button>
+              <input id="chat-input-guest" class="chat-mini-input" onkeydown="chatInputKeydown(event,'guest','guest')"
+                type="text" placeholder="Staff..." />
+              <button class="mini-send-btn" onclick="chatSend('guest','guest')">➤</button>
+            </div>
+            <div style="display:none"><input type="file" id="chat-img-guest"
+                onchange="handleImageUpload(event,'guest')" /></div>
+          </div>
+        </div>
+
+        <!-- NEARBY STAFF SECTION -->
+        <div class="dash-row staff-row">
+          <div class="staff-card-modern">
+            <div class="tile-label">👥 Nearby Responders</div>
+            <div id="nearby-staff-container" class="nearby-staff-list-horizontal">
+              <div class="staff-placeholder">Scanning for nearest personnel...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE INFO SECTION -->
+        <div class="dash-row info-row">
+          <div class="collapsible-info-card">
+            <div class="info-header" onclick="toggleInfo()">
+              <span>📋 Escape Plans & Contacts</span>
+              <span id="info-arrow">▼</span>
+            </div>
+            <div class="info-body" id="info-body-content" style="display:none;">
+              <div class="plan-split">
+                <div class="plan-col">
+                  <div class="plan-label">Evacuation</div>
+                  <div class="plan-item">🚶 East Wing: Use Stairwell B</div>
+                  <div class="plan-item">🚶 West Wing: Use Stairwell A</div>
+                </div>
+                <div class="plan-col">
+                  <div class="plan-label">Emergency Desk</div>
+                  <div class="contact-grid">
+                    <div class="c-item">🔥 101</div>
+                    <div class="c-item">🚑 108</div>
+                    <div class="c-item">🛎 0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </div>
+  </div>
+
+  </div>
+  </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN 5: ADMIN LOGIN
+     ===================================================== -->
+
+  <!-- =====================================================
+     SCREEN: STAFF LOGIN
+     ===================================================== -->
+  <div class="echo-screen" id="screen-staff-login">
+    <div class="admin-login-card">
+      <div class="admin-login-icon">👷</div>
+      <div class="admin-login-title">Staff Portal</div>
+      <div class="admin-login-sub">Enter your personal staff access code to continue</div>
+
+      <div class="form-group" style="margin-top:20px;">
+        <label class="form-label">Staff Access Code</label>
+        <input class="form-input" id="staff-pass-input" type="password" placeholder="e.g. STAFF-RS01"
+          onkeydown="if(event.key==='Enter') staffLogin()" autocomplete="off" />
+      </div>
+      <div class="error-msg" id="staff-login-error"></div>
+      <div class="echo-mt-4">
+        <button class="btn-primary" onclick="staffLogin()">Access Staff Dashboard →</button>
+      </div>
+      <div class="echo-center echo-mt-12">
+        <button class="btn-secondary" onclick="goLanding()">← Back to Home</button>
+      </div>
+      <div class="echo-demo-hint echo-center echo-mt-16">
+        Demo codes: <strong class="echo-accent-blue">STAFF-RS01 · STAFF-PN02 · STAFF-NK03</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN: STAFF DASHBOARD
+     ===================================================== -->
+  <div class="echo-screen" id="screen-staff-dashboard">
+    <div class="admin-header">
+      <div class="admin-head-left">
+        <div class="admin-brand-wrap">
+          <div class="admin-brand-mark">E+</div>
+          <div class="admin-brand-title">ECHO<span>+</span> <span class="admin-brand-sub">Staff</span></div>
+        </div>
+        <div class="admin-divider"></div>
+        <div class="admin-site-meta">
+          <div class="admin-site-status" id="staff-status-badge"
+            style="background:#16a34a;color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;">
+            ON DUTY</div>
+          <div class="admin-site-hotel" id="staff-hotel-label">Grand Royal Hotel, Kolkata</div>
+        </div>
+      </div>
+      <div class="admin-head-right">
+        <button class="btn-secondary" onclick="goLanding()">⬅ Exit</button>
+      </div>
+    </div>
+
+    <!-- Staff Identity Card -->
+    <div style="padding:20px 24px 0;">
+      <div id="staff-identity-card" style="
+        background:linear-gradient(135deg,#1e3a5f 0%,#0f2542 100%);
+        border:1px solid rgba(59,130,246,0.3);
+        border-radius:16px;
+        padding:20px 24px;
+        display:flex;
+        align-items:center;
+        gap:20px;
+        position:relative;
+        overflow:hidden;
+      ">
+        <div
+          style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(59,130,246,0.08);border-radius:50%;">
+        </div>
+        <div id="staff-id-avatar" style="
+          width:64px;height:64px;border-radius:50%;
+          background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+          display:flex;align-items:center;justify-content:center;
+          font-size:22px;font-weight:800;color:#fff;flex-shrink:0;
+          box-shadow:0 4px 16px rgba(59,130,246,0.4);
+        ">--</div>
+        <div style="flex:1;">
+          <div id="staff-id-name" style="font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;">Staff Name</div>
+          <div id="staff-id-role"
+            style="font-size:12px;color:#93c5fd;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">
+            Role</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <span id="staff-id-badge"
+              style="font-size:11px;color:#6b7280;background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:6px;">Badge:
+              --</span>
+            <span id="staff-id-shift"
+              style="font-size:11px;color:#6b7280;background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:6px;">Shift:
+              --</span>
+            <span id="staff-id-zone"
+              style="font-size:11px;color:#6b7280;background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:6px;">Zone:
+              --</span>
+          </div>
+        </div>
+        <div style="text-align:center;flex-shrink:0;">
+          <div id="staff-duty-time"
+            style="font-size:24px;font-weight:800;color:#3b82f6;font-variant-numeric:tabular-nums;">00:00</div>
+          <div style="font-size:10px;color:#6b7280;margin-top:2px;">TIME ON DUTY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Banner (hidden by default) -->
+    <div id="staff-alert-banner"
+      style="display:none;margin:16px 24px 0;background:linear-gradient(135deg,#7f1d1d,#991b1b);border:1px solid #ef4444;border-radius:12px;padding:14px 18px;display:none;align-items:center;gap:12px;">
+      <span style="font-size:22px;">🚨</span>
+      <div>
+        <div id="staff-alert-title" style="color:#fca5a5;font-weight:700;font-size:14px;">EMERGENCY ALERT</div>
+        <div id="staff-alert-desc" style="color:#fecaca;font-size:12px;margin-top:2px;">No active emergency</div>
+      </div>
+    </div>
+
+    <!-- Main grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px 24px;">
+
+      <!-- MY TASKS -->
+      <div style="background:#111827;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;">
+        <div
+          style="font-size:11px;color:#6b7280;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">
+          📋 My Tasks</div>
+        <div id="staff-task-list" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="color:#4b5563;font-size:13px;font-style:italic;">No tasks assigned</div>
+        </div>
+      </div>
+
+      <!-- EMERGENCY CONTACTS -->
+      <div style="background:#111827;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;">
+        <div
+          style="font-size:11px;color:#6b7280;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">
+          📞 Emergency Contacts</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="tel:101"
+            style="display:flex;align-items:center;gap:10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:10px 12px;color:#fca5a5;text-decoration:none;">
+            🔥 <span style="flex:1;font-size:13px;font-weight:600;">Fire Brigade</span><strong>101</strong>
+          </a>
+          <a href="tel:108"
+            style="display:flex;align-items:center;gap:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:10px 12px;color:#86efac;text-decoration:none;">
+            🏥 <span style="flex:1;font-size:13px;font-weight:600;">Ambulance</span><strong>108</strong>
+          </a>
+          <a href="tel:100"
+            style="display:flex;align-items:center;gap:10px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:10px 12px;color:#93c5fd;text-decoration:none;">
+            👮 <span style="flex:1;font-size:13px;font-weight:600;">Police</span><strong>100</strong>
+          </a>
+          <div
+            style="display:flex;align-items:center;gap:10px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);border-radius:8px;padding:10px 12px;color:#d8b4fe;">
+            🏨 <span style="flex:1;font-size:13px;font-weight:600;">Front Desk</span><strong>0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONE STATUS -->
+      <div style="background:#111827;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;">
+        <div
+          style="font-size:11px;color:#6b7280;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">
+          🗺️ Zone Status</div>
+        <div id="staff-zone-status" style="color:#4b5563;font-size:13px;font-style:italic;">Loading zone data…</div>
+      </div>
+
+      <!-- SHIFT NOTES -->
+      <div style="background:#111827;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;">
+        <div
+          style="font-size:11px;color:#6b7280;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">
+          📝 Shift Notes</div>
+        <textarea id="staff-shift-notes" style="
+          width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);
+          border-radius:8px;padding:10px;color:#d1d5db;font-size:13px;resize:none;height:100px;
+          font-family:inherit;
+        " placeholder="Write shift handover notes here…"></textarea>
+        <button onclick="saveStaffNotes()" style="
+          margin-top:8px;background:#3b82f6;color:#fff;border:none;border-radius:8px;
+          padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;width:100%;
+        ">💾 Save Notes</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN 5: ADMIN — LOGIN
+     ===================================================== -->
+  <div class="echo-screen" id="screen-admin-login">
+    <div class="admin-login-card">
+      <div class="admin-login-icon">🛡️</div>
+      <div class="admin-login-title">Admin Access</div>
+      <div class="admin-login-sub">Secure login required for emergency command center</div>
+
+      <div class="form-group">
+        <label class="form-label">Master Password</label>
+        <input class="form-input" id="admin-pass-input" type="password" placeholder="Enter password" />
+      </div>
+      <div class="error-msg" id="admin-login-error"></div>
+      <div class="echo-mt-4">
+        <button class="btn-primary" onclick="adminLogin()">Access Command Center →</button>
+      </div>
+      <div class="echo-center echo-mt-12">
+        <button class="btn-secondary" onclick="goLanding()">← Back to Home</button>
+      </div>
+      <div class="echo-demo-hint echo-center echo-mt-16">
+        Demo Password: <strong class="echo-accent-blue">echo24</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+     SCREEN 6: ADMIN DASHBOARD
+     ===================================================== -->
+  <div class="echo-screen" id="screen-admin-dashboard">
+    <!-- Header -->
+    <div class="admin-header">
+      <div class="admin-head-left">
+        <div class="admin-brand-wrap">
+          <div class="admin-brand-mark">E+</div>
+          <div class="admin-brand-title">ECHO<span>+</span> <span class="admin-brand-sub">Admin</span></div>
+        </div>
+        <div class="admin-divider"></div>
+        <div class="admin-site-meta">
+          <div class="admin-site-status" id="admin-status-text">OPERATIONAL
+          </div>
+          <div class="admin-site-hotel">Grand Royal Hotel, Kolkata</div>
+        </div>
+      </div>
+      <div class="admin-head-right">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हि</button>
+          <button class="lang-btn" data-lang="bn" onclick="setLang('bn')">বাং</button>
+        </div>
+        <button class="btn-secondary" onclick="clearEmergency()">✕ Clear Alert</button>
+        <button onclick="exportIncidentPDF()" style="
+          background:linear-gradient(135deg,#7c3aed,#4f46e5);
+          color:#fff;border:none;border-radius:8px;padding:8px 16px;
+          font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;
+          box-shadow:0 2px 10px rgba(124,58,237,0.4);letter-spacing:0.3px;
+          transition:all 0.2s;
+        " onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+          📄 Export Incident Report
+        </button>
+        <button class="btn-secondary" onclick="goLanding()">Exit</button>
+      </div>
+    </div>
+
+    <div id="system-status-banner" class="system-status-banner system-normal" role="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span class="status-text">ALL SYSTEMS NORMAL</span>
+    </div>
+
+    <div class="admin-body">
+      <!-- LEFT SIDEBAR -->
+      <div class="admin-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Emergency Triggers</div>
+          <button class="trigger-btn fire-btn" id="trig-fire" onclick="triggerEmergency('fire')">
+            <span class="trigger-icon">🔥</span>
+            <span class="trigger-text">Fire Alert<span class="trigger-sub">Activate fire protocol</span></span>
+          </button>
+          <button class="trigger-btn medical-btn" id="trig-medical" onclick="triggerEmergency('medical')">
+            <span class="trigger-icon">🏥</span>
+            <span class="trigger-text">Medical Emergency<span class="trigger-sub">Dispatch paramedics</span></span>
+          </button>
+          <button class="trigger-btn quake-btn" id="trig-quake" onclick="triggerEmergency('earthquake')">
+            <span class="trigger-icon">🌍</span>
+            <span class="trigger-text">Earthquake<span class="trigger-sub">Seismic event</span></span>
+          </button>
+          <button class="trigger-btn suspect-btn" id="trig-suspect" onclick="triggerEmergency('suspicious')">
+            <span class="trigger-icon">⚠️</span>
+            <span class="trigger-text">Suspicious Person<span class="trigger-sub">Security threat</span></span>
+          </button>
+          <button class="clear-all-btn" onclick="clearEmergency()">✕ Clear All Alerts</button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Building Stats</div>
+          <div class="stats-row">
+            <div class="stat-mini c-green">
+              <div class="stat-mini-val">247</div>
+              <div class="stat-mini-lbl">Guests</div>
+            </div>
+            <div class="stat-mini c-red">
+              <div class="stat-mini-val" id="admin-alert-count">0</div>
+              <div class="stat-mini-lbl">Alerts</div>
+            </div>
+            <div class="stat-mini c-blue">
+              <div class="stat-mini-val">6</div>
+              <div class="stat-mini-lbl">Floors</div>
+            </div>
+            <div class="stat-mini c-amber">
+              <div class="stat-mini-val">4</div>
+              <div class="stat-mini-lbl">Exits</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section sidebar-fill">
+          <div class="sidebar-label">Demo Scenarios</div>
+          <div class="scenario-stack">
+            <div class="scenario-card fire" onclick="runScenario('sc1')">
+              <div class="scenario-type">Fire</div>
+              <div class="scenario-name">Fire in Room 203</div>
+              <div class="scenario-desc">Smoke detected, West Wing Floor 2</div>
+              <span class="scenario-sev sev-critical">CRITICAL</span>
+            </div>
+            <div class="scenario-card medical" onclick="runScenario('sc2')">
+              <div class="scenario-type">Medical</div>
+              <div class="scenario-name">Lobby Cardiac Event</div>
+              <div class="scenario-desc">Guest collapsed, ambulance needed</div>
+              <span class="scenario-sev sev-high">HIGH</span>
+            </div>
+            <div class="scenario-card earthquake" onclick="runScenario('sc3')">
+              <div class="scenario-type">Earthquake</div>
+              <div class="scenario-name">Seismic Event</div>
+              <div class="scenario-desc">Magnitude 5.2, all floors affected</div>
+              <span class="scenario-sev sev-critical">CRITICAL</span>
+            </div>
+            <div class="scenario-card suspicious" onclick="runScenario('sc4')">
+              <div class="scenario-type">Suspicious</div>
+              <div class="scenario-name">Exit B Threat</div>
+              <div class="scenario-desc">Unidentified person, West Wing</div>
+              <span class="scenario-sev sev-medium">MEDIUM</span>
+            </div>
+            <div class="scenario-card fire" onclick="runScenario('sc5')">
+              <div class="scenario-type">Fire</div>
+              <div class="scenario-name">Kitchen Fire</div>
+              <div class="scenario-desc">Grease fire, dining area affected</div>
+              <span class="scenario-sev sev-high">HIGH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN CENTER -->
+      <div class="admin-main">
+        <!-- Floor Map -->
+        <div class="admin-map-card">
+          <div class="map-header">
+            <div class="map-title">Hotel Floor Map — Live View</div>
+            <div class="map-meta">All 6 floors · 72 rooms</div>
+          </div>
+          <svg id="admin-map-svg" viewBox="0 0 580 320" xmlns="http://www.w3.org/2000/svg" class="admin-map-svg"></svg>
+          <div class="map-legend">
+            <div class="legend-i">
+              <div class="legend-sq legend-danger"></div>Danger Zone
+            </div>
+            <div class="legend-i">
+              <div class="legend-sq legend-safe"></div>Safe Exit
+            </div>
+            <div class="legend-i">
+              <div class="legend-sq legend-route"></div>Evac Route
+            </div>
+            <div class="legend-i">
+              <div class="legend-sq legend-clear"></div>Clear
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Instruction -->
+        <div class="ai-instruction-card">
+          <div class="ai-label">
+            ⬡ Gemini AI Decision Engine
+            <span class="ai-live-chip processing">PROCESSING</span>
+            <span class="ai-dots" id="ai-think-admin"
+              style="display:none"><span></span><span></span><span></span></span>
+          </div>
+          <div class="ai-text" id="admin-ai-text">No active emergency. All systems nominal. Ready to respond.</div>
+          <div class="ai-actions-row">
+            <button class="vbtn vbtn-primary" id="admin-speak-btn" onclick="speakInstruction('admin')">🔊
+              Broadcast</button>
+            <button class="vbtn vbtn-secondary" onclick="window.speechSynthesis.cancel()">■ Stop</button>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="admin-map-card">
+          <div class="panel-header admin-feed-header">
+            <div class="map-title">Live Alert Feed</div>
+            <div class="panel-badge blue" id="admin-notif-count">0</div>
+          </div>
+          <div class="notif-feed admin-feed-list" id="admin-notif-feed">
+            <div class="admin-feed-empty">All clear</div>
+          </div>
+        </div>
+
+        <!-- ═══ AI CCTV SURVEILLANCE — Live Camera Detection ═══ -->
+        <div class="admin-map-card cctv-ai-card" style="display:flex;flex-direction:column;gap:12px;padding:14px;">
+
+          <!-- Header row -->
+          <div class="det-hub-header">
+            <div class="det-hub-title">
+              <div class="det-hub-live-dot"></div>
+              🛡️ AI Threat Detection Hub
+            </div>
+            <div id="cctvAIPill" class="cctv-ai-pill">
+              <div class="spinner" style="width:10px;height:10px;border-width:2px;"></div>
+              <span id="cctvAIText">AI Model: Standby</span>
+            </div>
+          </div>
+
+          <!-- Threat type bar -->
+          <div class="threat-type-bar">
+            <span class="threat-chip fire" id="chipFire">🔥 Fire</span>
+            <span class="threat-chip smoke" id="chipSmoke">💨 Smoke</span>
+            <span class="threat-chip weapon" id="chipWeapon">🔫 Weapon</span>
+            <span class="threat-chip quake" id="chipQuake">🌍 Seismic</span>
+          </div>
+
+          <!-- Sub-header -->
+          <div class="cctv-header" style="margin-top:4px;">
+            <div class="cctv-title">
+              📷 AI Camera Surveillance
+              <span class="ai-live-chip live">LIVE</span>
+            </div>
+            <div class="cctv-ctrl">
+              <button class="cctv-btn cctv-btn-add" onclick="cctvAddCamera()"><i class="fas fa-plus"></i> Add
+                Camera</button>
+              <button class="cctv-btn cctv-btn-siren" id="cctvSirenBtn" onclick="cctvToggleSiren()"><i
+                  class="fas fa-volume-mute"></i> Siren OFF</button>
+            </div>
+          </div>
+
+          <!-- Stats strip -->
+          <div class="cctv-stats">
+            <div class="cctv-stat">
+              <div class="cctv-stat-val" id="cctvStatCams">0</div>
+              <div class="cctv-stat-lbl">📷 Cameras</div>
+            </div>
+            <div class="cctv-stat">
+              <div class="cctv-stat-val fire" id="cctvStatFire">0</div>
+              <div class="cctv-stat-lbl">🔥 Fire</div>
+            </div>
+            <div class="cctv-stat">
+              <div class="cctv-stat-val smoke" id="cctvStatSmoke">0</div>
+              <div class="cctv-stat-lbl">💨 Smoke</div>
+            </div>
+            <div class="cctv-stat">
+              <div class="cctv-stat-val weapon" id="cctvStatWeapon">0</div>
+              <div class="cctv-stat-lbl">🔫 Weapon</div>
+            </div>
+            <div class="cctv-stat">
+              <div class="cctv-stat-val" id="cctvStatTotal">0</div>
+              <div class="cctv-stat-lbl">🔔 Total</div>
+            </div>
+          </div>
+
+          <!-- Camera grid -->
+          <div class="cctv-grid" id="cctvCameraGrid">
+            <div class="cctv-add-tile" id="cctvAddBtn" onclick="cctvAddCamera()">
+              <i class="fas fa-plus-circle"></i>
+              <span>Add Camera / Webcam</span>
+            </div>
+          </div>
+
+          <!-- Siren + Thresholds row -->
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;">
+              <!-- Master Siren Button -->
+              <button class="master-siren-btn" id="masterSirenBtn" onclick="cctvToggleSiren()">
+                <i class="fas fa-bell" style="font-size:1.1rem;"></i>
+                <span id="masterSirenLabel">🔕 MASTER SIREN — OFF</span>
+              </button>
+              <div class="cctv-siren-row">
+                <div>
+                  <div class="cctv-siren-status" id="cctvSirenStatus">🔕 SIREN OFF</div>
+                  <div style="font-size:9px;color:#6b7280;margin-top:2px;">Auto-triggers on any detection</div>
+                </div>
+                <button class="cctv-btn cctv-btn-siren" id="cctvSirenBtn2" onclick="cctvToggleSiren()"
+                  style="padding:4px 8px;font-size:10px;">Activate</button>
+              </div>
+            </div>
+            <div class="cctv-threshold-grid" style="flex:1;min-width:180px;">
+              <div class="cctv-thr"><span class="cctv-thr-lbl">🔥 Fire Threshold</span><span
+                  class="cctv-thr-val fire">80%</span></div>
+              <div class="cctv-thr"><span class="cctv-thr-lbl">💨 Smoke Threshold</span><span
+                  class="cctv-thr-val smoke">75%</span></div>
+              <div class="cctv-thr"><span class="cctv-thr-lbl">🔫 Weapon Conf.</span><span class="cctv-thr-val"
+                  style="color:#ff4444;">45%</span></div>
+              <div class="cctv-thr"><span class="cctv-thr-lbl">🌍 Quake Alert</span><span
+                  class="cctv-thr-val amber">M4.0+</span></div>
+              <div class="cctv-thr"><span class="cctv-thr-lbl">🔄 Scan Interval</span><span
+                  class="cctv-thr-val blue">350ms</span></div>
+              <div class="cctv-thr"><span class="cctv-thr-lbl">⏱ Debounce</span><span class="cctv-thr-val amber">30
+                  sec</span></div>
+            </div>
+          </div>
+
+          <!-- Incident feed -->
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:11px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;">⚠
+                Incident Feed</div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span id="cctvIncBadge"
+                  style="display:none;background:rgba(255,0,67,.2);color:#ff0043;border:1px solid rgba(255,0,67,.35);font-size:9px;padding:1px 7px;border-radius:20px;font-weight:700;">0</span>
+                <button onclick="cctvClearAll()"
+                  style="font-size:10px;padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#9ca3af;cursor:pointer;">Clear</button>
+              </div>
+            </div>
+            <div class="cctv-incident-list" id="cctvIncidentList">
+              <div id="cctvEmptyFeed" style="text-align:center;padding:14px;color:#6b7280;font-size:11px;">
+                <i class="fas fa-shield-alt" style="font-size:1.3rem;opacity:.3;display:block;margin-bottom:5px;"></i>
+                No incidents detected
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ═══ END AI CCTV SURVEILLANCE ═══ -->
+
+        <!-- ═══ SEISMIC MONITOR ═══ -->
+        <div class="admin-map-card seismic-section" style="margin-top:0;">
+
+          <!-- Header -->
+          <div class="seismic-header">
+            <div class="seismic-title">
+              🌍 Seismic Monitor
+              <span style="font-size:10px;color:#5a6a80;font-weight:400;">India Region · Real-Time WebSocket</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div id="seismicWsPill" class="seismic-ws-pill">
+                <div id="seismicWsDot" class="seismic-ws-dot"></div>
+                <span id="seismicWsText">Connecting…</span>
+              </div>
+              <button onclick="window.stopQuakeSiren&&window.stopQuakeSiren()"
+                style="font-size:10px;padding:3px 9px;border-radius:6px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);color:#f97316;cursor:pointer;">
+                ■ Stop Alert
+              </button>
+            </div>
+          </div>
+
+          <!-- GPS location line -->
+          <div class="seismic-location" id="seismicLocationLine">
+            📍 Detecting your location…
+          </div>
+
+          <!-- Active alert box -->
+          <div class="seismic-alert-box" id="seismicAlertBox">
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div>
+                <div class="seismic-alert-mag" id="seismicAlertMag">0.0</div>
+                <div style="font-size:9px;color:#7a8ba0;margin-top:2px;">MAGNITUDE</div>
+              </div>
+              <div style="flex:1;">
+                <div class="seismic-alert-loc" id="seismicAlertLoc">—</div>
+                <div class="seismic-alert-meta" id="seismicAlertMeta">—</div>
+                <div class="seismic-alert-dist" id="seismicAlertDist">—</div>
+                <div class="seismic-alert-level" id="seismicAlertLevel">MEDIUM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent feed -->
+          <div class="seismic-feed">
+            <div class="seismic-feed-title">⚡ Recent Earthquakes — India</div>
+            <div id="seismicFeedList">
+              <div class="seismic-feed-empty">Listening for seismic activity…</div>
+            </div>
+          </div>
+
+        </div>
+        <!-- ═══ END SEISMIC MONITOR ═══ -->
+
+        <!-- ═══ EXPORT PDF BUTTON — BOTTOM OF ADMIN ═══ -->
+        <div style="
+          display:flex; align-items:center; justify-content:space-between;
+          padding:14px 18px; margin-top:4px;
+          background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(79,70,229,0.08));
+          border:1px solid rgba(124,58,237,0.3); border-radius:12px;
+        ">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#c4b5fd;">📋 Incident Report Export</div>
+            <div style="font-size:11px;color:#6b7280;margin-top:2px;">Includes all incidents, CCTV detections, staff
+              assignments &amp; hotel data</div>
+          </div>
+          <button onclick="exportIncidentPDF()" style="
+            background:linear-gradient(135deg,#7c3aed,#4f46e5);
+            color:#fff; border:none; border-radius:10px;
+            padding:10px 22px; font-size:13px; font-weight:700;
+            cursor:pointer; display:flex; align-items:center; gap:8px;
+            box-shadow:0 4px 14px rgba(124,58,237,0.45);
+            transition:all 0.2s; letter-spacing:0.3px;
+            white-space:nowrap;
+          " onmouseover="this.style.transform='scale(1.04)';this.style.boxShadow='0 6px 20px rgba(124,58,237,0.6)'"
+            onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 14px rgba(124,58,237,0.45)'">
+            📄 Export Full PDF Report
+          </button>
+        </div>
+        <!-- ═══ END EXPORT ═══ -->
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="admin-right">
+        <div class="admin-right-section">
+          <div class="sidebar-label">Staff Coordination</div>
+          <div id="admin-staff-list"></div>
+        </div>
+
+        <div class="admin-right-section">
+          <div class="sidebar-label">Response Timeline</div>
+          <div id="admin-timeline">
+            <div style="font-size:13px;color:var(--text3);text-align:center;padding:12px">No events yet</div>
+          </div>
+        </div>
+
+        <div class="admin-right-section">
+          <div class="sidebar-label">Spatial Voice Output</div>
+          <div style="background:var(--glass);border:1px solid var(--border);border-radius:var(--r3);padding:14px">
+            <div style="display:flex;gap:10px;margin-bottom:10px">
+              <button class="vbtn vbtn-secondary" style="flex:1;text-align:center"
+                onclick="speakDirectional('Turn left. Exit A is on your left.')">◀ Left</button>
+              <button class="vbtn vbtn-secondary" style="flex:1;text-align:center"
+                onclick="speakDirectional('Move straight ahead. Exit is in front of you.')">↑ Ahead</button>
+              <button class="vbtn vbtn-secondary" style="flex:1;text-align:center"
+                onclick="speakDirectional('Turn right. Take the right stairwell to Exit B.')">▶ Right</button>
+            </div>
+            <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:12px;">Spatial voice commands
+              for directional evacuation guidance broadcast to all guests.</div>
+
+            <button onclick="
+              renderMultiGuestSimulatorUI(); 
+              broadcastEmergency({ type: 'fire', floor: 2, zone: 'east' });
+            "
+              style="width: 100%; padding: 12px; background: rgba(255, 111, 97, 0.2); color: #ff6f61; border-radius: 8px; border: 1px solid rgba(255, 111, 97, 0.4); font-weight: bold; cursor: pointer; transition: all 0.2s;">
+              🔥 Simulate Multi-User Broadcast
+            </button>
+            <div id="multi-guest-container" style="margin-top: 15px;"></div>
+          </div>
+        </div>
+
+        <div class="admin-right-section">
+          <div class="sidebar-label">Zone Control</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--glass);border-radius:var(--r3);font-size:13px">
+              <span>East Wing</span>
+              <button
+                style="padding:4px 10px;border-radius:4px;background:var(--medical-dim);color:var(--medical);border:1px solid rgba(0,217,126,0.3);font-size:11px;cursor:pointer">Unlocked</button>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--glass);border-radius:var(--r3);font-size:13px">
+              <span>West Wing</span>
+              <button
+                style="padding:4px 10px;border-radius:4px;background:var(--fire-dim);color:var(--fire);border:1px solid rgba(255,77,77,0.3);font-size:11px;cursor:pointer"
+                id="west-zone-btn" onclick="toggleZone(this)">Locked</button>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--glass);border-radius:var(--r3);font-size:13px">
+              <span>Exit A</span>
+              <button
+                style="padding:4px 10px;border-radius:4px;background:var(--medical-dim);color:var(--medical);border:1px solid rgba(0,217,126,0.3);font-size:11px;cursor:pointer">Open</button>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--glass);border-radius:var(--r3);font-size:13px">
+              <span>Exit B</span>
+              <button
+                style="padding:4px 10px;border-radius:4px;background:var(--fire-dim);color:var(--fire);border:1px solid rgba(255,77,77,0.3);font-size:11px;cursor:pointer">Locked</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN COMM HUB PANEL -->
+        <div class="admin-right-section" style="padding:0;">
+          <div
+            style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;">
+            <div class="sidebar-label" style="margin:0;">💬 Comm Hub</div>
+            <div style="font-size:10px;color:#4b5563;">Live · All Roles</div>
+          </div>
+          <!-- Target selector -->
+          <div style="display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <button id="ctarget-all-admin" onclick="setChatTarget('all','admin')"
+              style="flex:1;padding:5px;border-radius:6px;font-size:11px;border:1px solid rgba(255,111,97,0.6);background:rgba(255,111,97,0.3);color:#ff6f61;cursor:pointer;transition:0.2s;">👥
+              All</button>
+            <button id="ctarget-admin-admin" onclick="setChatTarget('admin','admin')"
+              style="flex:1;padding:5px;border-radius:6px;font-size:11px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#6b7280;cursor:pointer;transition:0.2s;">🛡️
+              Admin</button>
+            <button id="ctarget-staff-admin" onclick="setChatTarget('staff','admin')"
+              style="flex:1;padding:5px;border-radius:6px;font-size:11px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#6b7280;cursor:pointer;transition:0.2s;">👷
+              Staff</button>
+          </div>
+          <!-- Feed -->
+          <div id="chat-feed-admin" class="chat-feed"
+            style="height:200px;overflow-y:auto;padding:12px;scrollbar-width:thin;"></div>
+          <!-- Quick Replies -->
+          <div
+            style="display:flex;gap:6px;padding:6px 12px;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;">
+            <button onclick="adminQuickReply('Please proceed to nearest exit calmly.')"
+              style="padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;font-size:10px;cursor:pointer;">➤
+              Evacuate calmly</button>
+            <button onclick="adminQuickReply('Help is on the way. Stay in your room.')"
+              style="padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;font-size:10px;cursor:pointer;">➤
+              Stay in room</button>
+            <button onclick="adminQuickReply('All clear — situation resolved.')"
+              style="padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;font-size:10px;cursor:pointer;">✅
+              All clear</button>
+          </div>
+          <!-- Emergency Alert Button -->
+          <div style="padding:6px 12px;">
+            <button onclick="chatSend('admin','admin',true)"
+              style="width:100%;padding:8px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);border-radius:8px;color:#ef4444;font-weight:700;font-size:11px;cursor:pointer;">🚨
+              Broadcast Emergency Alert</button>
+          </div>
+          <!-- Input row -->
+          <div
+            style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid rgba(255,255,255,0.06);">
+            <input id="chat-input-admin" class="chat-panel-input" onkeydown="chatInputKeydown(event,'admin','admin')"
+              type="text" placeholder="Message all..."
+              style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#e2e8f0;font-size:13px;font-family:inherit;" />
+            <button id="chat-mic-admin" onclick="startVoiceRecording('admin')" title="Voice Message"
+              style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;cursor:pointer;font-size:14px;">🎤</button>
+            <label
+              style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;">📷<input
+                type="file" accept="image/*" onchange="handleImageUpload(event,'admin')"
+                style="display:none;" /></label>
+            <button onclick="chatSend('admin','admin')"
+              style="width:32px;height:32px;border-radius:8px;background:rgba(255,111,97,0.3);border:1px solid rgba(255,111,97,0.5);color:#ff6f61;cursor:pointer;font-size:14px;">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/ai-safe.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/aicall.js" defer></script>
+  <script src="js/module.js" defer></script>
+
+  <!-- EcoPlus Module Debug & Initialization -->
+  <script>
+    // Log that HTML has loaded
+    console.log('✅ [EcoPlus] HTML Document loaded, scripts loading with defer...');
+
+    // Ensure initialization happens when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('✅ [EcoPlus] DOMContentLoaded fired');
+        logEcoPlusStatus();
+      });
+    } else {
+      // DOM is already ready
+      console.log('✅ [EcoPlus] DOM already ready, checking scripts...');
+      setTimeout(() => {
+        logEcoPlusStatus();
+      }, 100);
+    }
+
+    function logEcoPlusStatus() {
+      console.log('🏨 [EcoPlus] Module Status Check:');
+      console.log('  - window.ECHO_CONFIG:', typeof window.ECHO_CONFIG !== 'undefined' ? '✅ Loaded' : '⚠️ Pending');
+      console.log('  - window.state:', typeof state !== 'undefined' ? '✅ Loaded' : '⚠️ Not found');
+      console.log('  - DOM Elements:');
+      console.log('    - .echo-screen:', document.querySelectorAll('.echo-screen').length + ' found');
+      console.log('    - #screen-landing:', document.getElementById('screen-landing') ? '✅ Found' : '❌ Not found');
+      console.log('    - .toast-wrap:', document.querySelector('.toast-wrap') ? '✅ Found' : '❌ Not found');
+      console.log('  - Functions:');
+      console.log('    - show():', typeof show !== 'undefined' ? '✅ Available' : '❌ Not defined');
+      console.log('    - goGuest():', typeof goGuest !== 'undefined' ? '✅ Available' : '❌ Not defined');
+      console.log('    - goAdmin():', typeof goAdmin !== 'undefined' ? '✅ Available' : '❌ Not defined');
+
+      if (document.querySelector('.echo-screen.echo-active')) {
+        console.log('✅ [EcoPlus] Active screen detected - Module is rendering!');
+      } else {
+        console.warn('⚠️ [EcoPlus] No active screen found - Module may not be rendering');
+      }
+
+      initSystemStatusBanner();
+    }
+
+    // UI-only banner sync from existing state elements (no business logic changes)
+    function initSystemStatusBanner() {
+      if (window.__ecoStatusBannerInit) return;
+      const banner = document.getElementById('system-status-banner');
+      const bannerText = banner ? banner.querySelector('.status-text') : null;
+      const alertCountEl = document.getElementById('admin-alert-count');
+      const adminStatusEl = document.getElementById('admin-status-text');
+      if (!banner || !bannerText || !alertCountEl || !adminStatusEl) return;
+      window.__ecoStatusBannerInit = true;
+
+      const sync = () => {
+        const count = Number.parseInt((alertCountEl.textContent || '0').trim(), 10) || 0;
+        const status = (adminStatusEl.textContent || '').trim().toUpperCase();
+
+        banner.classList.remove('system-normal', 'system-warning', 'system-critical');
+
+        if (count > 0 || /FIRE|CRITICAL|EMERGENCY|ALERT|EVAC/.test(status)) {
+          banner.classList.add('system-critical');
+          bannerText.textContent = 'FIRE DETECTED - EVACUATE AFFECTED FLOORS';
+        } else if (/CAUTION|MONITOR|WATCH/.test(status)) {
+          banner.classList.add('system-warning');
+          bannerText.textContent = 'CAUTION MODE - MONITORING IN PROGRESS';
+        } else {
+          banner.classList.add('system-normal');
+          bannerText.textContent = 'ALL SYSTEMS NORMAL';
+        }
+      };
+
+      sync();
+      setInterval(sync, 1500);
+      new MutationObserver(sync).observe(alertCountEl, { childList: true, subtree: true, characterData: true });
+      new MutationObserver(sync).observe(adminStatusEl, { childList: true, subtree: true, characterData: true });
+    }
+
+    // Monitor for errors
+    window.addEventListener('error', (e) => {
+      console.error('❌ [EcoPlus] Script Error:', e.message, 'at', e.filename + ':' + e.lineno);
+    });
+
+    window.addEventListener('unhandledrejection', (e) => {
+      console.error('❌ [EcoPlus] Unhandled rejection:', e.reason);
+    });
+  </script>
+
+  <!-- ═══ AI CCTV SURVEILLANCE JS - Shared YOLO Fire/Smoke and weapon detectors ═══ -->
+  <script>
+    (function () {
+      // ─────────────────────────────────────────────────────────────
+      // Fire/Smoke inference uses the shared ResQAI YOLO service.
+
+      let cocoModel = null;            // COCO-SSD for knife bounding-box detection
+      let modelReady = false;
+      let modelLoading = false;
+      let sirenActive = false;
+      let sirenCtx = null;
+      let cameras = [];
+      let incidents = [];
+      let stats = { fire: 0, smoke: 0, weapon: 0, total: 0 };
+      let camCounter = 0;
+      const KNIFE_CLASSES = ['knife', 'scissors'];   // COCO classes treated as weapons
+      const KNIFE_CONF_THRESH = 0.25;                // lowered for faster detection (was 0.52)
+      const KNIFE_DEBOUNCE_MS = 1500;                // cooldown between knife alerts per cam (fast re-trigger)
+      const KNIFE_INFER_SIZE = 200;                  // downscale to 300px for ~4× faster COCO-SSD inference
+
+      // ── Shared knife inference canvas (reused to avoid GC) ──
+      let knifeInferCanvas = null;
+      let knifeInferCtx = null;
+
+      // ── AI status pill ───────────────────────────────────────────
+      function setAIPill(state) {
+        const pill = document.getElementById('cctvAIPill');
+        const txt = document.getElementById('cctvAIText');
+        if (!pill || !txt) return;
+        const sp = pill.querySelector('.spinner');
+        pill.className = 'cctv-ai-pill' + (state === 'ready' ? ' ready' : state === 'error' ? ' error' : '');
+        if (state === 'loading') { if (sp) sp.style.display = ''; txt.textContent = 'AI: Loading…'; }
+        else if (state === 'ready') { if (sp) sp.style.display = 'none'; txt.textContent = 'Knife Ready | Fire/Smoke uses ResQAI YOLO'; }
+        else { if (sp) sp.style.display = 'none'; txt.textContent = '❌ AI Model Failed'; }
+      }
+
+      // ── Script loader ─────────────────────────────────────────────
+      function injectScript(src) {
+        return new Promise((res, rej) => {
+          if (document.querySelector('script[src="' + src + '"]')) { res(); return; }
+          const s = document.createElement('script');
+          s.src = src; s.onload = res; s.onerror = () => rej(new Error('Failed: ' + src));
+          document.head.appendChild(s);
+        });
+      }
+
+      // ── Load Knife model ─────────────────────────────────────────────
+      async function loadModel() {
+        if (modelLoading || modelReady) return;
+        modelLoading = true; setAIPill('loading');
+        try {
+          await injectScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js');
+          await injectScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+          cocoModel = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+          const warmup = document.createElement('canvas'); warmup.width = warmup.height = 224;
+          await cocoModel.detect(warmup);
+          modelReady = true; modelLoading = false; setAIPill('ready'); cameras.forEach(beginLoop);
+          console.log('[CCTV] Knife model ready; Fire/Smoke uses ResQAI YOLO API');
+        } catch (err) {
+          modelLoading = false; setAIPill('error'); cameras.forEach(showTileError);
+          console.error('[CCTV] Knife model load failed:', err);
+        }
+      }
+      window.cctvAddCamera = async function () {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'environment' },
+            audio: false
+          });
+          camCounter++;
+          const cam = {
+            id: 'cctvcam-' + Date.now(),
+            name: 'Camera ' + camCounter,
+            stream,
+            lastKnifeAlert: 0,
+            knifeLoopActive: false,
+            fireSmokeLoopActive: false,
+            fireSmokeBusy: false,
+            fireSmokeLastSiren: 0,
+            videoEl: null,
+            loopActive: false,
+          };
+          cameras.push(cam);
+          buildTile(cam, stream);
+          updateStats();
+          if (!modelReady && !modelLoading) loadModel();
+        } catch (e) {
+          (window.showCamPermToast || function () {
+            const t = document.createElement('div');
+            t.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 18px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:8px;z-index:9999;';
+            t.textContent = '❌ Please allow camera permission in your browser to use this feature.';
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+          })();
+        }
+      };
+
+      function buildTile(cam, stream) {
+        const grid = document.getElementById('cctvCameraGrid');
+        const addBtn = document.getElementById('cctvAddBtn');
+        const tile = document.createElement('div');
+        tile.className = 'cctv-tile'; tile.id = 'cctv-tile-' + cam.id;
+        tile.innerHTML =
+          '<div class="cctv-tile-hdr">' +
+          '<div class="cctv-cam-name"><span class="cctv-rec"></span>' + cam.name + '</div>' +
+          '<span class="cctv-badge cctv-badge-normal" id="cctv-badge-' + cam.id + '">NORMAL</span>' +
+          '</div>' +
+          '<div class="cctv-feed">' +
+          '<video id="cctv-video-' + cam.id + '" autoplay muted playsinline></video>' +
+          '<canvas id="cctv-knife-canvas-' + cam.id + '" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;"></canvas>' +
+          '<canvas id="cctv-fire-smoke-canvas-' + cam.id + '" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5;"></canvas>' +
+          '<div class="cctv-overlay" id="cctv-ov-' + cam.id + '">' +
+          '<div class="spinner" style="width:18px;height:18px;border-width:2px;"></div>' +
+          '<span>Waiting for AI…</span>' +
+          '</div>' +
+          '<div class="cctv-scan-line"></div>' +
+          '<div class="cctv-fps-badge" id="cctv-fps-' + cam.id + '">AI: -- FPS</div>' +
+          '<div id="cctv-knife-badge-' + cam.id + '" style="display:none;position:absolute;bottom:28px;left:6px;z-index:10;background:#7f1d1d;border:1.5px solid #ef4444;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:800;color:#fca5a5;letter-spacing:0.5px;animation:cctvFlash .5s infinite alternate;">🔪 KNIFE</div>' +
+          '</div>' +
+          '<div class="cctv-bar-wrap">' +
+          '<div class="cctv-bar-lbls">' +
+          '<span id="cctv-lbl-' + cam.id + '">—</span>' +
+          '<span id="cctv-pct-' + cam.id + '">—</span>' +
+          '</div>' +
+          '<div class="cctv-bar-track">' +
+          '<div class="cctv-bar-fill" id="cctv-fill-' + cam.id + '" style="width:0%"></div>' +
+          '</div>' +
+          // YOLO confidence row
+          '<div style="display:flex;justify-content:space-between;font-size:9px;color:#4b5563;margin-top:3px;">' +
+          '<span>YOLO confidence:</span>' +
+          '<span id="cctv-ema-' + cam.id + '" style="color:#6b7280;">—</span>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.15);border-radius:6px;padding:4px 8px;">' +
+          '<span style="font-size:10px;color:#9ca3af;">🔪 Knife</span>' +
+          '<span id="cctv-knife-pct-' + cam.id + '" style="font-size:11px;font-weight:700;color:#6b7280;">—</span>' +
+          '<div style="width:60px;height:5px;background:#1f2937;border-radius:3px;overflow:hidden;">' +
+          '<div id="cctv-knife-bar-' + cam.id + '" style="height:100%;width:0%;background:#ef4444;border-radius:3px;transition:width 0.3s;"></div>' +
+          '</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;background:rgba(255,34,34,0.08);border:1px solid rgba(255,34,34,0.22);border-radius:6px;padding:4px 8px;">' +
+          '<span style="font-size:10px;color:#9ca3af;">🔫 Weapon</span>' +
+          '<span id="cctv-gun-pct-' + cam.id + '" style="font-size:11px;font-weight:700;color:#6b7280;">—</span>' +
+          '<div style="width:60px;height:5px;background:#1f2937;border-radius:3px;overflow:hidden;">' +
+          '<div id="cctv-gun-bar-' + cam.id + '" style="height:100%;width:0%;background:#ff2020;border-radius:3px;transition:width 0.12s;"></div>' +
+          '</div>' +
+          '</div>' +
+          '</div>';
+        grid.insertBefore(tile, addBtn);
+        const v = tile.querySelector('#cctv-video-' + cam.id);
+        v.srcObject = stream; v.play();
+        cam.videoEl = v;
+        beginFireSmokeLoop(cam);
+        if (modelReady) beginLoop(cam);
+      }
+
+      function showTileError(cam) {
+        const ov = document.getElementById('cctv-ov-' + cam.id);
+        if (ov) ov.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#ff0043;font-size:1.2rem;"></i>' +
+          '<span style="color:#ff0043;font-size:10px;">Model failed</span>';
+      }
+
+      // ── Global inference canvas (reused for performance) ──
+      let inferCanvas = null;
+      let inferCtx = null;
+
+      // ── Inference loop ────────────────────────────────────────────
+      function beginLoop(cam) {
+        if (cam.loopActive || !cam.stream?.active || !cocoModel) return;
+        cam.loopActive = true;
+        const ov = document.getElementById('cctv-ov-' + cam.id);
+        if (ov) ov.style.display = 'none';
+        beginKnifeLoop(cam);
+      }
+      function beginFireSmokeLoop(cam) {
+        if (cam.fireSmokeLoopActive) return;
+        cam.fireSmokeLoopActive = true; cam.fireSmokeTracks = new Map(); cam.fireSmokeNextTrackId = 1; cam.fireSmokeLastInferenceAt = 0;
+        const interval = 250, grace = 1500, alpha = 0.38;
+        const iou = (a, b) => { const x1=Math.max(a.x1,b.x1),y1=Math.max(a.y1,b.y1),x2=Math.min(a.x2,b.x2),y2=Math.min(a.y2,b.y2),i=Math.max(0,x2-x1)*Math.max(0,y2-y1),aa=Math.max(0,a.x2-a.x1)*Math.max(0,a.y2-a.y1),ab=Math.max(0,b.x2-b.x1)*Math.max(0,b.y2-b.y1); return i/Math.max(1,aa+ab-i); };
+        function update(predictions, now) {
+          const ds=(predictions||[]).flatMap(d=>{const n=String(d.class_name||'').toLowerCase(),b=d.box||{},box={x1:Number(b.x1),y1:Number(b.y1),x2:Number(b.x2),y2:Number(b.y2)};return ['fire','smoke'].includes(n)&&Object.values(box).every(Number.isFinite)&&box.x2>box.x1&&box.y2>box.y1?[{name:n,box,confidence:Math.max(0,Math.min(1,Number(d.confidence)||0))}]:[];});
+          const candidates=[]; for(const [id,t] of cam.fireSmokeTracks){const dt=Math.max(0,(now-t.lastUpdateAt)/1000),p=Object.fromEntries(Object.keys(t.box).map(k=>[k,t.box[k]+t.velocity[k]*dt]));ds.forEach((d,index)=>{if(d.name===t.name){const score=iou(p,d.box);if(score>=.08)candidates.push({id,index,score});}});} candidates.sort((a,b)=>b.score-a.score);
+          const ut=new Set(),ud=new Set(); for(const {id,index} of candidates){if(ut.has(id)||ud.has(index))continue;const t=cam.fireSmokeTracks.get(id),d=ds[index],dt=Math.max(.001,(now-t.lastUpdateAt)/1000),old=t.box;t.box=Object.fromEntries(Object.keys(old).map(k=>[k,old[k]+(d.box[k]-old[k])*alpha]));for(const k of Object.keys(old))t.velocity[k]=t.velocity[k]*.35+(d.box[k]-old[k])/dt*.65;t.confidence+=(d.confidence-t.confidence)*.3;t.lastSeenAt=t.lastUpdateAt=now;ut.add(id);ud.add(index);}
+          ds.forEach((d,index)=>{if(ud.has(index))return;const id=cam.fireSmokeNextTrackId++;cam.fireSmokeTracks.set(id,{id,name:d.name,box:{...d.box},velocity:{x1:0,y1:0,x2:0,y2:0},confidence:d.confidence,lastSeenAt:now,lastUpdateAt:now});});
+          for(const [id,t] of cam.fireSmokeTracks)if(now-t.lastSeenAt>grace)cam.fireSmokeTracks.delete(id);return ds;
+        }
+        function render(now) {
+          if(!cam.stream?.active||!cam.fireSmokeLoopActive){cam.fireSmokeTracks.clear();cam.fireSmokeLoopActive=false;return;}
+          const v=cam.videoEl,c=document.getElementById('cctv-fire-smoke-canvas-'+cam.id); if(c&&v){const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1,w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,r.height);const sw=cam.fireSmokeWidth||v.videoWidth,sh=cam.fireSmokeHeight||v.videoHeight;if(sw&&sh&&r.width&&r.height){const scale=Math.max(r.width/sw,r.height/sh),ox=(r.width-sw*scale)/2,oy=(r.height-sh*scale)/2,dt=cam.fireSmokeLastInferenceAt?Math.max(0,(now-cam.fireSmokeLastInferenceAt)/1000):0,found=new Set();for(const [id,t] of cam.fireSmokeTracks){if(now-t.lastSeenAt>grace){cam.fireSmokeTracks.delete(id);continue;}const lead=Math.min(dt,grace/1000),b=Object.fromEntries(Object.keys(t.box).map(k=>[k,t.box[k]+t.velocity[k]*lead])),bx=ox+b.x1*scale,by=oy+b.y1*scale,bw=(b.x2-b.x1)*scale,bh=(b.y2-b.y1)*scale;if(bw<=0||bh<=0)continue;const color=t.name==='fire'?'#ff3b30':'#28d7ff',label=t.name.toUpperCase()+' #'+id+' '+(t.confidence*100).toFixed(1)+'%';x.strokeStyle=color;x.lineWidth=3;x.strokeRect(bx,by,bw,bh);x.font='bold 16px sans-serif';x.fillStyle=color;x.fillRect(bx,Math.max(0,by-22),x.measureText(label).width+10,22);x.fillStyle='#071018';x.fillText(label,bx+5,Math.max(16,by-6));found.add(t.name);}}}cam.fireSmokeRaf=requestAnimationFrame(render);
+        }
+        cam.fireSmokeRaf=requestAnimationFrame(render);
+        async function scan(){const video=cam.videoEl;if(!cam.stream?.active||!video){cam.fireSmokeLoopActive=false;clearTimeout(cam.fireSmokeTimer);cancelAnimationFrame(cam.fireSmokeRaf);cam.fireSmokeTracks.clear();return;}if(!cam.fireSmokeBusy&&video.readyState>=2&&video.videoWidth){cam.fireSmokeBusy=true;try{const frame=cam.fireSmokeFrame||(cam.fireSmokeFrame=document.createElement('canvas'));const frameScale=Math.min(1,640/video.videoWidth,640/video.videoHeight);frame.width=Math.max(1,Math.round(video.videoWidth*frameScale));frame.height=Math.max(1,Math.round(video.videoHeight*frameScale));frame.getContext('2d').drawImage(video,0,0,frame.width,frame.height);const response=await fetch('/api/fire-smoke/detect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image_b64:frame.toDataURL('image/jpeg',.68)})});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!cam.stream?.active)return;const now=performance.now();cam.fireSmokeWidth=Number(data.width)||video.videoWidth;cam.fireSmokeHeight=Number(data.height)||video.videoHeight;const ds=update(data.predictions||[],now);cam.fireSmokeLastInferenceAt=now;updateFireSmokeBar(cam,ds);const fpsEl=document.getElementById('cctv-fps-'+cam.id);if(fpsEl)fpsEl.textContent='YOLO active';for(const d of ds.filter(item=>item.confidence>=.35)){const type=d.name==='fire'?'Fire':'Smoke',wallNow=Date.now(),key=type==='Fire'?'fireSmokeLastFire':'fireSmokeLastSmoke';if(wallNow-(cam[key]||0)<30000)continue;cam[key]=wallNow;if(wallNow-cam.fireSmokeLastSiren>15000){cam.fireSmokeLastSiren=wallNow;if(!sirenActive)activateSiren();}await triggerIncident(cam,type,d.confidence,frame);}}catch(e){console.warn('[CCTV] Fire/Smoke inference unavailable:',e.message);}finally{cam.fireSmokeBusy=false;}}if(cam.stream?.active)cam.fireSmokeTimer=setTimeout(scan,interval);else{cam.fireSmokeLoopActive=false;cancelAnimationFrame(cam.fireSmokeRaf);}} scan();
+      }
+      // ── Independent knife loop — runs separately from fire/smoke ──
+      function beginKnifeLoop(cam) {
+        if (cam.knifeLoopActive) return;
+        cam.knifeLoopActive = true;
+        let running = false; // prevent overlapping async calls
+        async function knifeLoop() {
+          if (!cam.stream?.active || !cocoModel) { cam.knifeLoopActive = false; return; }
+          if (!running) {
+            running = true;
+            try {
+              const v = cam.videoEl;
+              if (v && v.readyState >= 2 && v.videoWidth > 0) {
+                await runKnifeDetection(cam, v);
+              }
+            } catch (e) { /* silent */ }
+            running = false;
+          }
+          setTimeout(knifeLoop, 30);   // ultra-fast knife loop
+        }
+        knifeLoop();
+      }
+
+      // ── Independent knife detection using COCO-SSD ──
+      async function runKnifeDetection(cam, videoEl) {
+        if (!cocoModel || !videoEl || videoEl.readyState < 2) return;
+        try {
+          // ── Downscale video to small canvas for ~4× faster inference ──
+          if (!knifeInferCanvas) {
+            knifeInferCanvas = document.createElement('canvas');
+            knifeInferCanvas.width = knifeInferCanvas.height = KNIFE_INFER_SIZE;
+            knifeInferCtx = knifeInferCanvas.getContext('2d', { willReadFrequently: true });
+          }
+          knifeInferCtx.drawImage(videoEl, 0, 0, KNIFE_INFER_SIZE, KNIFE_INFER_SIZE);
+
+          const preds = await cocoModel.detect(knifeInferCanvas);
+
+          // ── Scale bounding boxes back to original video dimensions ──
+          const scaleX = videoEl.videoWidth / KNIFE_INFER_SIZE;
+          const scaleY = videoEl.videoHeight / KNIFE_INFER_SIZE;
+          preds.forEach(p => {
+            p.bbox[0] *= scaleX;  // x
+            p.bbox[1] *= scaleY;  // y
+            p.bbox[2] *= scaleX;  // width
+            p.bbox[3] *= scaleY;  // height
+          });
+
+          const knives = preds.filter(p =>
+            KNIFE_CLASSES.includes(p.class) && p.score >= KNIFE_CONF_THRESH
+          );
+          drawKnifeBBoxes(cam, videoEl, preds, knives);
+          updateKnifeBar(cam, knives);
+          if (knives.length > 0) {
+            const now = Date.now();
+            if (!cam.lastKnifeAlert || now - cam.lastKnifeAlert > KNIFE_DEBOUNCE_MS) {
+              cam.lastKnifeAlert = now;
+              triggerKnifeIncident(cam, knives[0]);
+            }
+          }
+        } catch (e) { /* silent fail */ }
+      }
+
+      // ── Draw bounding boxes on knife canvas ────────────────────────
+      function drawKnifeBBoxes(cam, videoEl, allPreds, knives) {
+        const canvas=document.getElementById('cctv-knife-canvas-'+cam.id);
+        if(!canvas||!videoEl)return;
+        const now=performance.now(),graceMs=450;
+        cam.knifeTracks=cam.knifeTracks||new Map();
+        const matched=new Set();
+        const overlap=(a,b)=>{const ix=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])),iy=Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])),inter=ix*iy;return inter/Math.max(1,a[2]*a[3]+b[2]*b[3]-inter);};
+        for(const pred of allPreds){
+          if(!pred.bbox||pred.bbox.length!==4||!pred.bbox.every(Number.isFinite))continue;
+          let best=null,bestIou=0;
+          for(const track of cam.knifeTracks.values()){
+            if(matched.has(track.id)||track.className!==pred.class)continue;
+            const dt=Math.min(.35,Math.max(0,(now-track.lastUpdateAt)/1000));
+            const projected=track.box.map((value,i)=>value+track.velocity[i]*dt),score=overlap(projected,pred.bbox);
+            if(score>bestIou){bestIou=score;best=track;}
+          }
+          if(best&&bestIou>=.08){
+            const dt=Math.max(.01,(now-best.lastUpdateAt)/1000),previous=best.box;
+            best.velocity=previous.map((value,i)=>best.velocity[i]*.35+((pred.bbox[i]-value)/dt)*.65);
+            best.box=pred.bbox.slice();best.score=pred.score;best.lastSeenAt=best.lastUpdateAt=now;matched.add(best.id);
+          }else{
+            const id=(cam.knifeNextTrackId||0)+1;cam.knifeNextTrackId=id;
+            cam.knifeTracks.set(id,{id,className:pred.class,box:pred.bbox.slice(),velocity:[0,0,0,0],score:pred.score,lastSeenAt:now,lastUpdateAt:now});matched.add(id);
+          }
+        }
+        for(const [id,track] of cam.knifeTracks)if(now-track.lastSeenAt>graceMs)cam.knifeTracks.delete(id);
+
+        if(!cam.knifeRenderRaf){
+          const render=()=>{
+            if(!cam.stream?.active){cancelAnimationFrame(cam.knifeRenderRaf);cam.knifeRenderRaf=null;cam.knifeTracks.clear();return;}
+            const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,cw=Math.max(1,Math.round(rect.width*dpr)),ch=Math.max(1,Math.round(rect.height*dpr));
+            if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+            const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+            const vw=videoEl.videoWidth||640,vh=videoEl.videoHeight||480,scale=Math.max(rect.width/vw,rect.height/vh),ox=(rect.width-vw*scale)/2,oy=(rect.height-vh*scale)/2,frameNow=performance.now();
+            for(const track of cam.knifeTracks.values()){
+              if(frameNow-track.lastSeenAt>graceMs)continue;
+              const lead=Math.min(.25,Math.max(0,(frameNow-track.lastUpdateAt)/1000)),x=ox+(track.box[0]+track.velocity[0]*lead)*scale,y=oy+(track.box[1]+track.velocity[1]*lead)*scale,w=track.box[2]*scale,h=track.box[3]*scale;
+              if(w<=0||h<=0)continue;
+              const isKnife=KNIFE_CLASSES.includes(track.className)&&track.score>=KNIFE_CONF_THRESH,color=isKnife?'#ef4444':'rgba(34,197,94,.65)';
+              ctx.strokeStyle=color;ctx.lineWidth=isKnife?3:1;ctx.strokeRect(x,y,w,h);
+              const label=track.className.toUpperCase()+' '+(track.score*100).toFixed(0)+'%';ctx.font=isKnife?'bold 13px Inter, sans-serif':'10px Inter, sans-serif';const labelY=y>22?y-22:y+h;
+              ctx.fillStyle=isKnife?'#ef4444':'rgba(0,0,0,.7)';ctx.fillRect(x,labelY,ctx.measureText(label).width+10,20);ctx.fillStyle='#fff';ctx.fillText(label,x+5,labelY+14);
+            }
+            cam.knifeRenderRaf=requestAnimationFrame(render);
+          };
+          cam.knifeRenderRaf=requestAnimationFrame(render);
+        }
+      }
+
+      function updateKnifeBar(cam, knives) {
+        const bar = document.getElementById('cctv-knife-bar-' + cam.id);
+        const pct = document.getElementById('cctv-knife-pct-' + cam.id);
+        const badge = document.getElementById('cctv-knife-badge-' + cam.id);
+        if (!bar) return;
+        if (knives.length > 0) {
+          const best = Math.max(...knives.map(k => k.score));
+          const pctVal = (best * 100).toFixed(0);
+          bar.style.width = pctVal + '%';
+          bar.style.background = best > 0.75 ? '#dc2626' : '#f97316';
+          if (pct) { pct.textContent = pctVal + '%'; pct.style.color = '#ef4444'; }
+          if (badge) badge.style.display = 'block';
+        } else {
+          bar.style.width = '0%';
+          if (pct) { pct.textContent = '—'; pct.style.color = '#6b7280'; }
+          if (badge) badge.style.display = 'none';
+          const cv = document.getElementById('cctv-knife-canvas-' + cam.id);
+          if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+        }
+      }
+
+      // ── Knife incident trigger ─────────────────────────────────────
+      function triggerKnifeIncident(cam, detection) {
+        const conf = detection.score;
+        const pctStr = (conf * 100).toFixed(1);
+        console.warn('[CCTV] 🔪 KNIFE DETECTED:', cam.name, pctStr + '%');
+        const tile = document.getElementById('cctv-tile-' + cam.id);
+        const badge = document.getElementById('cctv-badge-' + cam.id);
+        if (tile) tile.className = 'cctv-tile weapon-alert';
+        if (badge) { badge.className = 'cctv-badge'; badge.style.background = '#ef4444'; badge.style.color = '#fff'; badge.textContent = '🔪 KNIFE'; }
+        if (!sirenActive) activateSiren();
+        stats.weapon = (stats.weapon || 0) + 1;
+        stats.total++;
+        const wStat = document.getElementById('cctvStatWeapon');
+        if (wStat) wStat.textContent = stats.weapon;
+        const tStat = document.getElementById('cctvStatTotal');
+        if (tStat) tStat.textContent = stats.total;
+        const inc = { id: 'knife-' + Date.now(), cam: cam.name, type: 'Weapon', subtype: detection.class, conf, time: new Date().toISOString() };
+        incidents.unshift(inc);
+        addKnifeToFeed(inc, pctStr);
+        const chip = document.getElementById('chipWeapon');
+        if (chip) chip.classList.add('active');
+        if (typeof triggerEmergency === 'function') {
+          triggerEmergency('suspicious', {
+            description: '🔪 ' + detection.class.toUpperCase() + ' detected by CCTV AI on ' + cam.name + '. Confidence: ' + pctStr + '%. Security respond immediately.',
+            floor: (window.state && window.state.currentFloor) || 1,
+            zone: cam.name, roomNumber: 'CCTV', severity: 'critical',
+            recommendedAction: 'Security to intercept. Do not approach alone. Alert police if needed.'
+          });
+        }
+        setTimeout(() => setNormal(cam), 10000);
+      }
+
+      // ── Knife incident feed entry ──────────────────────────────────
+      function addKnifeToFeed(inc, pctStr) {
+        const list = document.getElementById('cctvIncidentList');
+        const empty = document.getElementById('cctvEmptyFeed');
+        if (empty) empty.remove();
+        const d = document.createElement('div');
+        d.className = 'cctv-inc-item weapon';
+        d.style.cssText = 'display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(127,29,29,0.3);border-left:3px solid #ef4444;border-bottom:1px solid rgba(255,255,255,0.05);';
+        d.innerHTML =
+          '<div style="font-size:1.2rem">🔪</div>' +
+          '<div style="flex:1">' +
+          '<div style="font-size:12px;font-weight:800;color:#fca5a5;">' + inc.subtype.toUpperCase() + ' DETECTED</div>' +
+          '<div style="font-size:10px;color:#9ca3af;margin-top:2px;">' + inc.cam + ' · ' + new Date(inc.time).toLocaleTimeString() + '</div>' +
+          '<div style="font-size:10px;color:#f87171;margin-top:2px;">🤖 COCO-SSD · Confidence: ' + pctStr + '% · Siren triggered</div>' +
+          '</div>';
+        list.prepend(d);
+        const badge = document.getElementById('cctvIncBadge');
+        if (badge) { badge.style.display = ''; badge.textContent = incidents.length; }
+      }
+
+      // ── Confidence bar from the shared YOLO Fire/Smoke API ────────────────────
+      function updateFireSmokeBar(cam, detections) {
+        const fill = document.getElementById('cctv-fill-' + cam.id), label = document.getElementById('cctv-lbl-' + cam.id), pct = document.getElementById('cctv-pct-' + cam.id), detail = document.getElementById('cctv-ema-' + cam.id);
+        if (!fill) return;
+        const fire = detections.filter(d => d.name === 'fire').reduce((best, d) => Math.max(best, d.confidence), 0);
+        const smoke = detections.filter(d => d.name === 'smoke').reduce((best, d) => Math.max(best, d.confidence), 0);
+        const best = Math.max(fire, smoke);
+        fill.style.width = (best * 100).toFixed(1) + '%'; fill.className = 'cctv-bar-fill ' + (fire >= smoke ? 'red' : 'orange');
+        label.textContent = best === 0 ? 'No Detection' : fire >= smoke ? 'Fire' : 'Smoke'; pct.textContent = (best * 100).toFixed(1) + '%';
+        if (detail) detail.textContent = `YOLO � Fire ${(fire * 100).toFixed(0)}% � Smoke ${(smoke * 100).toFixed(0)}%`;
+      }
+      async function triggerIncident(cam, type, conf, canvas) {
+        console.warn('[CCTV] 🚨 INCIDENT:', type, cam.name, (conf * 100).toFixed(1) + '%');
+        const snap = canvas.toDataURL('image/jpeg', 0.88);
+
+        const tile = document.getElementById('cctv-tile-' + cam.id);
+        const badge = document.getElementById('cctv-badge-' + cam.id);
+        if (tile) tile.className = 'cctv-tile ' + type.toLowerCase() + '-alert';
+        if (badge) {
+          badge.className = 'cctv-badge cctv-badge-' + type.toLowerCase();
+          badge.textContent = '⚠ ' + type.toUpperCase();
+        }
+
+        if (!sirenActive) activateSiren();
+
+        const inc = { id: 'inc-' + Date.now(), cam: cam.name, type, conf, snap, time: new Date().toISOString() };
+        incidents.unshift(inc);
+        addToFeed(inc);
+        stats[type === 'Fire' ? 'fire' : 'smoke']++;
+        stats.total++;
+        updateStats();
+
+        // Cross-trigger ECHO+ emergency broadcast
+        if (typeof triggerEmergency === 'function') triggerEmergency('fire');
+
+        setTimeout(() => setNormal(cam), 8000);
+      }
+
+      function setNormal(cam) {
+        const tile = document.getElementById('cctv-tile-' + cam.id);
+        const badge = document.getElementById('cctv-badge-' + cam.id);
+        if (tile) tile.className = 'cctv-tile';
+        if (badge) { badge.className = 'cctv-badge cctv-badge-normal'; badge.textContent = 'NORMAL'; }
+      }
+
+      function addToFeed(inc) {
+        const list = document.getElementById('cctvIncidentList');
+        const empty = document.getElementById('cctvEmptyFeed');
+        if (empty) empty.remove();
+        const d = document.createElement('div');
+        d.className = 'cctv-inc-item ' + inc.type.toLowerCase();
+        const safe = JSON.stringify(inc).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        d.innerHTML =
+          '<div style="font-size:1.1rem">' + (inc.type === 'Fire' ? '🔥' : '💨') + '</div>' +
+          '<div style="flex:1;">' +
+          '<div class="cctv-inc-type">' + inc.type + ' Detected</div>' +
+          '<div class="cctv-inc-meta">' + inc.cam + ' · ' + new Date(inc.time).toLocaleTimeString() + '</div>' +
+          '<div class="cctv-inc-conf">YOLO Confidence: ' + (inc.conf * 100).toFixed(1) + '%</div>' +
+          '</div>' +
+          '<button onclick="cctvOpenSnap(\'' + safe + '\')" style="background:none;border:none;color:#00d4ff;cursor:pointer;font-size:12px;" title="Snapshot">🖼</button>';
+        list.prepend(d);
+        const badge = document.getElementById('cctvIncBadge');
+        if (badge) { badge.style.display = ''; badge.textContent = incidents.length; }
+      }
+
+      function updateStats() {
+        const $ = id => document.getElementById(id);
+        if ($('cctvStatCams')) $('cctvStatCams').textContent = cameras.length;
+        if ($('cctvStatFire')) $('cctvStatFire').textContent = stats.fire;
+        if ($('cctvStatSmoke')) $('cctvStatSmoke').textContent = stats.smoke;
+        if ($('cctvStatTotal')) $('cctvStatTotal').textContent = stats.total;
+      }
+
+      // ── Siren ─────────────────────────────────────────────────────
+      // ── Camera permission toast (replaces browser alert) ─────────
+      window.showCamPermToast = function () {
+        let t = document.getElementById('camPermToast');
+        if (!t) {
+          t = document.createElement('div');
+          t.id = 'camPermToast';
+          document.body.appendChild(t);
+        }
+        t.innerHTML =
+          '<div class="ct-head">' +
+          '<div class="ct-title">📷 Camera Access Denied</div>' +
+          '<div class="ct-close" onclick="document.getElementById(\'camPermToast\').style.display=\'none\'">✕</div>' +
+          '</div>' +
+          '<div class="ct-sub">Your browser blocked camera access.</div>' +
+          '<div class="ct-steps">' +
+          '<span>① Click the 🔒 icon in the address bar</span>' +
+          '<span>② Set <strong>Camera</strong> → <strong>Allow</strong></span>' +
+          '<span>③ Refresh the page and try again</span>' +
+          '</div>';
+        t.style.display = 'block';
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => { t.style.display = 'none'; }, 12000);
+      };
+
+      // ── Expose functions globally ───────────────────────────────────
+      window.cctvToggleSiren = function () { sirenActive ? deactivateSiren() : activateSiren(); };
+      window.cctvActivateSiren = activateSiren;
+      window.cctvGetIncidents = () => incidents;
+
+
+      // ── Pre-unlock AudioContext on first user interaction (removes siren delay) ──
+      (function() {
+        let _audioUnlocked = false;
+        function unlockAudio() {
+          if (_audioUnlocked) return;
+          _audioUnlocked = true;
+          // Pre-create & resume both audio contexts so siren fires instantly
+          try {
+            const ctx1 = new (window.AudioContext || window.webkitAudioContext)();
+            if (ctx1.state === 'suspended') ctx1.resume();
+            // Store globally so siren functions reuse the already-running context
+            window._prewarmedAudioCtx = ctx1;
+          } catch(e) {}
+          try {
+            const ctx2 = new (window.AudioContext || window.webkitAudioContext)();
+            if (ctx2.state === 'suspended') ctx2.resume();
+            window._prewarmedWeaponCtx = ctx2;
+          } catch(e) {}
+          document.removeEventListener('click', unlockAudio);
+          document.removeEventListener('touchstart', unlockAudio);
+          document.removeEventListener('keydown', unlockAudio);
+        }
+        document.addEventListener('click', unlockAudio);
+        document.addEventListener('touchstart', unlockAudio);
+        document.addEventListener('keydown', unlockAudio);
+      })();
+
+      function activateSiren() {
+        sirenActive = true;
+
+        // ── Update all siren UI buttons ───────────────────────────
+        ['cctvSirenBtn', 'cctvSirenBtn2'].forEach(id => {
+          const b = document.getElementById(id); if (!b) return;
+          b.classList.add('on');
+          b.innerHTML = '<i class="fas fa-volume-up"></i> 🚨 SIREN ON';
+        });
+        const s = document.getElementById('cctvSirenStatus');
+        if (s) s.textContent = '🔊 SIREN ACTIVE';
+        const msb = document.getElementById('masterSirenBtn');
+        const msl = document.getElementById('masterSirenLabel');
+        if (msb) msb.classList.add('on');
+        if (msl) msl.textContent = '🔊 MASTER SIREN — ACTIVE';
+        // Activate threat chips
+        ['chipFire', 'chipSmoke', 'chipWeapon', 'chipQuake'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('active');
+        });
+
+        // ── Flash visual ring on page ─────────────────────────────
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            const ring = document.createElement('div');
+            ring.className = 'siren-ring';
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 800);
+          }, i * 200);
+        }
+
+        // ── LOUD multi-oscillator siren engine ────────────────────
+        if (!sirenCtx) sirenCtx = window._prewarmedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (sirenCtx.state === "suspended") sirenCtx.resume();
+
+        (function loudBeep() {
+          if (!sirenActive) return;
+          const ctx = sirenCtx;
+          const now = ctx.currentTime;
+
+          // Compressor to prevent clipping while maximizing loudness
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -6;
+          comp.ratio.value = 4;
+          comp.connect(ctx.destination);
+
+          // Master gain — maximized
+          const masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(1.0, now);
+          masterGain.connect(comp);
+
+          // Oscillator 1 — high sweep (main wail)
+          const o1 = ctx.createOscillator();
+          const g1 = ctx.createGain();
+          o1.type = 'sawtooth';
+          o1.frequency.setValueAtTime(1200, now);
+          o1.frequency.exponentialRampToValueAtTime(600, now + 0.45);
+          g1.gain.setValueAtTime(0.6, now);
+          g1.gain.linearRampToValueAtTime(0, now + 0.48);
+          o1.connect(g1); g1.connect(masterGain);
+
+          // Oscillator 2 — mid body (fills out the sound)
+          const o2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          o2.type = 'square';
+          o2.frequency.setValueAtTime(900, now);
+          o2.frequency.exponentialRampToValueAtTime(450, now + 0.45);
+          g2.gain.setValueAtTime(0.4, now);
+          g2.gain.linearRampToValueAtTime(0, now + 0.48);
+          o2.connect(g2); g2.connect(masterGain);
+
+          // Oscillator 3 — low punch (impact on alert start)
+          const o3 = ctx.createOscillator();
+          const g3 = ctx.createGain();
+          o3.type = 'sine';
+          o3.frequency.setValueAtTime(180, now);
+          g3.gain.setValueAtTime(0.5, now);
+          g3.gain.linearRampToValueAtTime(0, now + 0.12);
+          o3.connect(g3); g3.connect(masterGain);
+
+          o1.start(now); o1.stop(now + 0.5);
+          o2.start(now); o2.stop(now + 0.5);
+          o3.start(now); o3.stop(now + 0.15);
+
+          setTimeout(loudBeep, 580);
+        })();
+      }
+
+      function deactivateSiren() {
+        sirenActive = false;
+        ['cctvSirenBtn', 'cctvSirenBtn2'].forEach(id => {
+          const b = document.getElementById(id); if (!b) return;
+          b.classList.remove('on');
+          b.innerHTML = id === 'cctvSirenBtn'
+            ? '<i class="fas fa-volume-mute"></i> Siren OFF'
+            : 'Activate';
+        });
+        const s = document.getElementById('cctvSirenStatus');
+        if (s) s.textContent = '🔕 SIREN OFF';
+        const msb = document.getElementById('masterSirenBtn');
+        const msl = document.getElementById('masterSirenLabel');
+        if (msb) msb.classList.remove('on');
+        if (msl) msl.textContent = '🔕 MASTER SIREN — OFF';
+        ['chipFire', 'chipSmoke', 'chipWeapon', 'chipQuake'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('active');
+        });
+      }
+
+      // ── Clear all ─────────────────────────────────────────────────
+      window.cctvClearAll = function () {
+        incidents = []; stats = { fire: 0, smoke: 0, total: 0 }; updateStats();
+        // Reset weapon stat
+        const wEl = document.getElementById('cctvStatWeapon');
+        if (wEl) wEl.textContent = '0';
+        // Reset camera alerts
+        cameras.forEach(setNormal);
+        const list = document.getElementById('cctvIncidentList');
+        list.innerHTML = '<div id="cctvEmptyFeed" style="text-align:center;padding:14px;color:#6b7280;font-size:11px;">' +
+          '<i class="fas fa-shield-alt" style="font-size:1.3rem;opacity:.3;display:block;margin-bottom:5px;"></i>No incidents detected</div>';
+        const badge = document.getElementById('cctvIncBadge');
+        if (badge) badge.style.display = 'none';
+        deactivateSiren();
+      };
+
+      // ── Snapshot modal ─────────────────────────────────────────────
+      window.cctvOpenSnap = function (jsonStr) {
+        const inc = JSON.parse(jsonStr);
+        document.getElementById('cctvSnapTitle').textContent = (inc.type === 'Fire' ? '🔥' : '💨') + ' ' + inc.type + ' Detected';
+        document.getElementById('cctvSnapImg').src = inc.snap;
+        document.getElementById('cctvSnapMeta').textContent =
+          inc.cam + ' · ' + new Date(inc.time).toLocaleTimeString() +
+          ' · YOLO Confidence: ' + (inc.conf * 100).toFixed(1) + '%';
+        document.getElementById('cctvSnapshotModal').classList.add('open');
+      };
+      window.cctvCloseSnap = function () { document.getElementById('cctvSnapshotModal').classList.remove('open'); };
+
+    })();
+  </script>
+
+
+
+
+
+  <!-- Model: model.pt → ONNX export, runs entirely in-browser via onnxruntime-web -->
+  <!-- No API key needed. No external calls. Inference at ~5-10 FPS on CPU. -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ── Config ──────────────────────────────────────────────────────
+      const WEAPON_SCAN_MS   = 75;    // Increased slightly for performance
+      const WEAPON_CONF_MIN  = 0.40;    
+      const WEAPON_DEBOUNCE  = 8000;   
+      const MODEL_INPUT_SIZE = 640;     
+      const WEAPON_CONSEC_MIN    = 2;   
+      const WEAPON_WARMUP_FRAMES = 3;  
+      const MODEL_URL        = '/model/model/weapon-model.onnx';
+      const NMS_IOU_THRESH   = 0.45;    
+
+      const WEAPON_ICONS = {
+        gun: '🔫', pistol: '🔫', rifle: '🔫', handgun: '🔫',
+        knife: '🔪', blade: '🔪', sword: '🔪',
+        weapon: '⚠️', default: '🚨'
+      };
+
+      function weaponIcon(cls) {
+        const k = (cls || '').toLowerCase();
+        for (const [key, icon] of Object.entries(WEAPON_ICONS)) {
+          if (k.includes(key)) return icon;
+        }
+        return WEAPON_ICONS.default;
+      }
+
+      // ── ONNX Session (shared singleton) ─────────────────────────────
+      let _ortSession = null;
+      let _modelLoading = false;
+      let _modelFailed = false;
+
+      async function getSession() {
+        if (_ortSession) return _ortSession;
+        if (_modelFailed) return null;
+        if (_modelLoading) return null;
+
+        _modelLoading = true;
+        try {
+          // Use WASM backend (works in all browsers, no WebGL needed)
+          ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/';
+          _ortSession = await ort.InferenceSession.create(MODEL_URL, {
+            executionProviders: ['wasm'],
+            graphOptimizationLevel: 'all'
+          });
+          console.log('[WEAPON] ✅ YOLO11 ONNX model loaded — local inference active');
+          updateAIPill('ready');
+        } catch (err) {
+          _modelFailed = true;
+          console.error('[WEAPON] ❌ Failed to load ONNX model:', err.message);
+          updateAIPill('error');
+        }
+        _modelLoading = false;
+        return _ortSession;
+      }
+
+      function updateAIPill(state) {
+        const pill = document.querySelector('.cctv-ai-pill');
+        if (!pill) return;
+        if (state === 'ready') {
+          pill.className = 'cctv-ai-pill ready';
+          pill.innerHTML = '🤖 AI LIVE — YOLO11 Local';
+        } else if (state === 'error') {
+          pill.className = 'cctv-ai-pill error';
+          pill.innerHTML = '⚠️ AI Model Error';
+        }
+      }
+
+      // ── Pre-processing: video frame → Float32 CHW tensor ────────────
+      const _prepCanvas = document.createElement('canvas');
+      _prepCanvas.width = _prepCanvas.height = MODEL_INPUT_SIZE;
+      const _prepCtx = _prepCanvas.getContext('2d', { willReadFrequently: true });
+
+      function preprocess(videoEl) {
+        _prepCtx.drawImage(videoEl, 0, 0, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE);
+        const { data } = _prepCtx.getImageData(0, 0, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE);
+        const N = MODEL_INPUT_SIZE * MODEL_INPUT_SIZE;
+        const tensor = new Float32Array(3 * N);
+        // RGBA → normalised RGB CHW (divide by 255)
+        for (let i = 0; i < N; i++) {
+          tensor[i]         = data[i * 4]     / 255.0; // R
+          tensor[i + N]     = data[i * 4 + 1] / 255.0; // G
+          tensor[i + N * 2] = data[i * 4 + 2] / 255.0; // B
+        }
+        return new ort.Tensor('float32', tensor, [1, 3, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE]);
+      }
+
+      // ── Post-processing: raw ONNX output → predictions array ─────────
+      // Output shape: [1, 5, 8400]  →  rows: x_c, y_c, w, h, gun_conf
+      function postprocess(rawOutput) {
+        let data = rawOutput.data;
+        const dims = rawOutput.dims; // [1, 5, 8400] or [1, 8400, 5]
+        const ANCHORS = 8400;
+        const preds = [];
+
+        // YOLO11 output can be transposed depending on export
+        // If [1, 5, 8400], it's (x, y, w, h, score) per row
+        // If [1, 8400, 5], it's (x, y, w, h, score) per column
+        const isTransposed = dims[1] > dims[2]; // e.g. 8400 > 5
+
+        for (let a = 0; a < ANCHORS; a++) {
+          let cx, cy, bw, bh, conf;
+          
+          if (!isTransposed) {
+            // [1, 5, 8400] format
+            conf = data[4 * ANCHORS + a];
+            if (conf < WEAPON_CONF_MIN) continue;
+            cx = data[0 * ANCHORS + a];
+            cy = data[1 * ANCHORS + a];
+            bw = data[2 * ANCHORS + a];
+            bh = data[3 * ANCHORS + a];
+          } else {
+            // [1, 8400, 5] format
+            const idx = a * dims[2];
+            conf = data[idx + 4];
+            if (conf < WEAPON_CONF_MIN) continue;
+            cx = data[idx + 0];
+            cy = data[idx + 1];
+            bw = data[idx + 2];
+            bh = data[idx + 3];
+          }
+
+          preds.push({ cx, cy, bw, bh, conf });
+        }
+
+        if (preds.length === 0) return [];
+
+        preds.sort((a, b) => b.conf - a.conf);
+        const kept = [];
+        for (const p of preds) {
+          let suppress = false;
+          for (const k of kept) {
+            if (iou(p, k) > NMS_IOU_THRESH) { suppress = true; break; }
+          }
+          if (!suppress) kept.push(p);
+        }
+
+        return kept.map(p => ({
+          class: 'gun',
+          confidence: p.conf,
+          x: p.cx,
+          y: p.cy,
+          width: p.bw,
+          height: p.bh
+        }));
+      }
+
+      function iou(a, b) {
+        const ax1 = a.cx - a.bw / 2, ay1 = a.cy - a.bh / 2;
+        const ax2 = a.cx + a.bw / 2, ay2 = a.cy + a.bh / 2;
+        const bx1 = b.cx - b.bw / 2, by1 = b.cy - b.bh / 2;
+        const bx2 = b.cx + b.bw / 2, by2 = b.cy + b.bh / 2;
+        const ix = Math.max(0, Math.min(ax2, bx2) - Math.max(ax1, bx1));
+        const iy = Math.max(0, Math.min(ay2, by2) - Math.max(ay1, by1));
+        const inter = ix * iy;
+        const union = (ax2 - ax1) * (ay2 - ay1) + (bx2 - bx1) * (by2 - by1) - inter;
+        return union <= 0 ? 0 : inter / union;
+      }
+
+      // ── Update live weapon confidence bar (called every scan frame) ────
+      function updateWeaponBar(cam, predictions) {
+        const bar = document.getElementById('cctv-gun-bar-' + cam.id);
+        const pct = document.getElementById('cctv-gun-pct-' + cam.id);
+        if (!bar) return;
+        if (predictions && predictions.length > 0) {
+          const best   = predictions[0].confidence;
+          const pctVal = (best * 100).toFixed(1);
+          bar.style.width      = pctVal + '%';
+          bar.style.background = best > 0.75 ? '#ff0000' : best > 0.60 ? '#ff4444' : '#ff6666';
+          if (pct) { pct.textContent = pctVal + '%'; pct.style.color = '#ff4444'; }
+        } else {
+          bar.style.width = '0%';
+          if (pct) { pct.textContent = '—'; pct.style.color = '#6b7280'; }
+        }
+      }
+
+      // ── Standalone urgent weapon siren (louder + faster than fire siren) ──
+      let _wSirenCtx    = null;
+      let _wSirenActive = false;
+      let _wSirenTimer  = null;
+
+      function playUrgentWeaponSiren() {
+        if (_wSirenActive) return;
+        _wSirenActive = true;
+        if (!_wSirenCtx) _wSirenCtx = window._prewarmedWeaponCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (_wSirenCtx.state === "suspended") _wSirenCtx.resume();
+        // Also trigger the master hotel siren
+        if (typeof window.cctvActivateSiren === 'function') window.cctvActivateSiren();
+
+        (function urgentBeep() {
+          if (!_wSirenActive) return;
+          const ctx = _wSirenCtx;
+          const now = ctx.currentTime;
+
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -3; comp.ratio.value = 6;
+          comp.connect(ctx.destination);
+
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(1.5, now);  // 50% louder than fire siren (1.0)
+          master.connect(comp);
+
+          // O1: very fast high sweep 1800Hz→800Hz in 0.28s (fire: 1200→600 in 0.45s)
+          const o1 = ctx.createOscillator(), g1 = ctx.createGain();
+          o1.type = 'sawtooth';
+          o1.frequency.setValueAtTime(1800, now);
+          o1.frequency.exponentialRampToValueAtTime(800, now + 0.28);
+          g1.gain.setValueAtTime(0.8, now); g1.gain.linearRampToValueAtTime(0, now + 0.30);
+          o1.connect(g1); g1.connect(master);
+
+          // O2: aggressive square mid
+          const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+          o2.type = 'square';
+          o2.frequency.setValueAtTime(1100, now);
+          o2.frequency.exponentialRampToValueAtTime(550, now + 0.28);
+          g2.gain.setValueAtTime(0.6, now); g2.gain.linearRampToValueAtTime(0, now + 0.30);
+          o2.connect(g2); g2.connect(master);
+
+          // O3: sharp 2200Hz impact pulse at start
+          const o3 = ctx.createOscillator(), g3 = ctx.createGain();
+          o3.type = 'square'; o3.frequency.setValueAtTime(2200, now);
+          g3.gain.setValueAtTime(0.9, now); g3.gain.linearRampToValueAtTime(0, now + 0.06);
+          o3.connect(g3); g3.connect(master);
+
+          // O4: sub bass punch
+          const o4 = ctx.createOscillator(), g4 = ctx.createGain();
+          o4.type = 'sine'; o4.frequency.setValueAtTime(220, now);
+          g4.gain.setValueAtTime(0.7, now); g4.gain.linearRampToValueAtTime(0, now + 0.10);
+          o4.connect(g4); g4.connect(master);
+
+          o1.start(now); o1.stop(now + 0.32);
+          o2.start(now); o2.stop(now + 0.32);
+          o3.start(now); o3.stop(now + 0.08);
+          o4.start(now); o4.stop(now + 0.12);
+
+          _wSirenTimer = setTimeout(urgentBeep, 360); // 360ms vs fire's 580ms = 60% faster
+        })();
+
+        setTimeout(() => { _wSirenActive = false; }, 15000); // auto-stop after 15s
+      }
+
+      function stopUrgentWeaponSiren() {
+        _wSirenActive = false;
+        if (_wSirenTimer) { clearTimeout(_wSirenTimer); _wSirenTimer = null; }
+      }
+      window.stopWeaponSirenFromToast = stopUrgentWeaponSiren;
+
+      // ── Per-camera state ─────────────────────────────────────────────
+      const weaponState = {}; // camId → { lastTrigger }
+
+      function getState(cam) {
+        if (!weaponState[cam.id]) {
+          weaponState[cam.id] = {
+            lastTrigger: 0,
+            _loopRunning: false,
+            consecutiveHits: 0,   // consecutive frames with a positive detection
+            totalFrames: 0        // total frames scanned (for warmup)
+          };
+        }
+        return weaponState[cam.id];
+      }
+
+      // ── Draw bounding boxes on CCTV overlay canvas ───────────────────
+      // Predictions from ONNX are in 640×640 space (same as Roboflow center format)
+      function drawWeaponBoxes(cam, predictions, imgW, imgH) {
+        const canvas=document.getElementById('cctv-weapon-ov-'+cam.id);
+        const video=cam.videoEl||document.getElementById('cctv-video-'+cam.id);
+        if(!canvas||!video)return;
+        const now=performance.now(),graceMs=450;
+        cam.weaponTracks=cam.weaponTracks||new Map();
+        const matched=new Set();
+        const overlap=(a,b)=>{const ix=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0])),iy=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])),inter=ix*iy,aa=Math.max(0,a[2]-a[0])*Math.max(0,a[3]-a[1]),ab=Math.max(0,b[2]-b[0])*Math.max(0,b[3]-b[1]);return inter/Math.max(1,aa+ab-inter);};
+        for(const pred of predictions||[]){
+          if(pred.confidence<WEAPON_CONF_MIN)continue;
+          const box=[pred.x-pred.width/2,pred.y-pred.height/2,pred.x+pred.width/2,pred.y+pred.height/2];
+          let best=null,bestIou=0;
+          for(const track of cam.weaponTracks.values()){
+            if(matched.has(track.id)||track.className!==pred.class)continue;
+            const dt=Math.min(.35,Math.max(0,(now-track.lastUpdateAt)/1000)),projected=track.box.map((value,i)=>value+track.velocity[i]*dt),score=overlap(projected,box);
+            if(score>bestIou){bestIou=score;best=track;}
+          }
+          if(best&&bestIou>=.08){
+            const dt=Math.max(.01,(now-best.lastUpdateAt)/1000),previous=best.box;
+            best.velocity=previous.map((value,i)=>best.velocity[i]*.35+((box[i]-value)/dt)*.65);
+            best.box=box;best.confidence=pred.confidence;best.lastSeenAt=best.lastUpdateAt=now;matched.add(best.id);
+          }else{
+            const id=(cam.weaponNextTrackId||0)+1;cam.weaponNextTrackId=id;
+            cam.weaponTracks.set(id,{id,className:pred.class,box,velocity:[0,0,0,0],confidence:pred.confidence,lastSeenAt:now,lastUpdateAt:now});matched.add(id);
+          }
+        }
+        for(const [id,track] of cam.weaponTracks)if(now-track.lastSeenAt>graceMs)cam.weaponTracks.delete(id);
+        if(cam.weaponRenderRaf)return;
+        const render=()=>{
+          if(!video.srcObject?.active){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);cam.weaponTracks.clear();cam.weaponRenderRaf=null;return;}
+          const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,cw=Math.max(1,Math.round(rect.width*dpr)),ch=Math.max(1,Math.round(rect.height*dpr));
+          if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+          const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+          const vw=video.videoWidth||640,vh=video.videoHeight||480,scale=Math.max(rect.width/vw,rect.height/vh),ox=(rect.width-vw*scale)/2,oy=(rect.height-vh*scale)/2,frameNow=performance.now();
+          for(const track of cam.weaponTracks.values()){
+            if(frameNow-track.lastSeenAt>graceMs)continue;
+            const lead=Math.min(.25,Math.max(0,(frameNow-track.lastUpdateAt)/1000)),sx=vw/(imgW||MODEL_INPUT_SIZE),sy=vh/(imgH||MODEL_INPUT_SIZE);
+            const x=ox+(track.box[0]+track.velocity[0]*lead)*sx*scale,y=oy+(track.box[1]+track.velocity[1]*lead)*sy*scale,w=(track.box[2]-track.box[0])*sx*scale,h=(track.box[3]-track.box[1])*sy*scale;
+            if(w<=0||h<=0)continue;
+            ctx.save();ctx.strokeStyle='#ff2020';ctx.lineWidth=3;ctx.shadowColor='#ff2020';ctx.shadowBlur=12;ctx.strokeRect(x,y,w,h);ctx.restore();
+            const label=weaponIcon(track.className)+' '+track.className.toUpperCase()+' '+(track.confidence*100).toFixed(0)+'%';ctx.font='bold 12px monospace';const tw=ctx.measureText(label).width+12,labelY=y>24?y-22:y+h+2;ctx.fillStyle='rgba(200,0,0,.9)';ctx.fillRect(x,labelY,tw,20);ctx.fillStyle='#fff';ctx.fillText(label,x+6,labelY+14);
+          }
+          cam.weaponRenderRaf=requestAnimationFrame(render);
+        };
+        cam.weaponRenderRaf=requestAnimationFrame(render);
+      }
+
+      function triggerWeaponAlert(cam, pred, snap) {
+        const icon    = weaponIcon(pred.class);
+        const camName = cam.name || ('Camera ' + cam.id);
+        const conf    = (pred.confidence * 100).toFixed(0);
+        const type    = pred.class.charAt(0).toUpperCase() + pred.class.slice(1);
+        const time    = new Date().toISOString();
+
+        console.warn('[WEAPON] 🚨 DETECTED:', type, 'in', camName, conf + '%');
+
+        const tile  = document.getElementById('cctv-tile-' + cam.id);
+        const badge = document.getElementById('cctv-badge-' + cam.id);
+        if (tile)  tile.style.outline  = '3px solid #ff2020';
+        if (badge) { badge.className = 'cctv-badge'; badge.style.cssText = 'background:#ff2020;color:#fff;'; badge.textContent = icon + ' ' + type.toUpperCase(); }
+        setTimeout(() => {
+          if (tile)  tile.style.outline  = '';
+          if (badge) { badge.className = 'cctv-badge cctv-badge-normal'; badge.style.cssText = ''; badge.textContent = 'NORMAL'; }
+        }, 10000);
+
+        if (typeof window.cctvActivateSiren === 'function') window.cctvActivateSiren();
+        const wChip = document.getElementById('chipWeapon');
+        if (wChip) { wChip.classList.add('active'); setTimeout(() => wChip.classList.remove('active'), 15000); }
+        if (typeof triggerEmergency === 'function') triggerEmergency('suspicious');
+
+        const incidentList = document.getElementById('cctvIncidentList');
+        const emptyFeed    = document.getElementById('cctvEmptyFeed');
+        if (emptyFeed) emptyFeed.remove();
+        if (incidentList) {
+          const d = document.createElement('div');
+          d.className = 'cctv-inc-item suspicious';
+          d.style.cssText = 'border-left: 3px solid #ff2020;';
+          d.innerHTML =
+            '<div style="font-size:1.1rem">' + icon + '</div>' +
+            '<div style="flex:1;">' +
+            '<div class="cctv-inc-type" style="color:#ff4444">' + type + ' Detected 🚨</div>' +
+            '<div class="cctv-inc-meta">📍 <strong>' + camName + '</strong> · ' + new Date(time).toLocaleTimeString() + '</div>' +
+            '<div class="cctv-inc-conf" style="color:#ff6666">Confidence: ' + conf + '% · YOLO11 Local Detection</div>' +
+            '</div>';
+          incidentList.prepend(d);
+          const badge2 = document.getElementById('cctvIncBadge');
+          if (badge2) { badge2.style.display = ''; badge2.textContent = (parseInt(badge2.textContent) || 0) + 1; }
+        }
+
+        const weaponEl = document.getElementById('cctvStatWeapon');
+        if (weaponEl) weaponEl.textContent = (parseInt(weaponEl.textContent) || 0) + 1;
+        const totalEl  = document.getElementById('cctvStatTotal');
+        if (totalEl)  totalEl.textContent  = (parseInt(totalEl.textContent)  || 0) + 1;
+
+        showWeaponToast(icon, type, camName, conf);
+      }
+
+      // ── Toast notification ───────────────────────────────────────────
+      function showWeaponToast(icon, type, camName, conf) {
+        let toast = document.getElementById('weaponToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'weaponToast';
+          toast.style.cssText = [
+            'position:fixed','top:20px','right:20px','z-index:99999',
+            'background:linear-gradient(135deg,#1a0000,#330000)',
+            'color:#fff','padding:16px 18px','border-radius:14px',
+            'font-family:monospace','font-size:13px','font-weight:700',
+            'box-shadow:0 0 40px rgba(255,0,0,0.7),0 4px 24px rgba(0,0,0,0.8)',
+            'display:none','max-width:340px',
+            'border:2px solid rgba(255,50,50,0.8)',
+            'animation:none','cursor:default'
+          ].join(';');
+          document.body.appendChild(toast);
+        }
+        toast.innerHTML =
+          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
+          '<span style="font-size:2rem;animation:weaponIconPulse .5s infinite alternate;">' + icon + '</span>' +
+          '<div>' +
+          '<div style="font-size:15px;letter-spacing:.08em;color:#ff4444;">🚨 WEAPON DETECTED</div>' +
+          '<div style="font-size:12px;color:#ffaaaa;font-weight:400;margin-top:1px;">' + type.toUpperCase() + ' · ' + conf + '% confidence</div>' +
+          '</div></div>' +
+          '<div style="font-size:11px;color:#ff8888;font-weight:400;margin-bottom:10px;">📍 ' + camName + ' — Security notified · Siren active</div>' +
+          '<div style="display:flex;gap:8px;">' +
+          '<button onclick="if(typeof window.cctvActivateSiren===\'function\')window.cctvActivateSiren();this.closest(\'#weaponToast\').style.display=\'none\';" ' +
+          'style="flex:1;padding:6px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:10px;cursor:pointer;font-family:monospace;">🔊 Resound</button>' +
+          '<button onclick="if(typeof cctvToggleSiren===\'function\')cctvToggleSiren();this.closest(\'div\').parentElement.style.display=\'none\';" ' +
+          'style="flex:1;padding:6px;border-radius:7px;background:rgba(255,0,0,.3);border:1px solid rgba(255,0,0,.6);color:#fff;font-size:10px;cursor:pointer;font-family:monospace;">■ Stop Siren</button>' +
+          '</div>';
+        toast.style.display = 'block';
+        setTimeout(() => toast.offsetHeight, 10);
+        toast.style.animation = 'weaponToastIn 0.3s ease';
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => { toast.style.display = 'none'; }, 12000);
+      }
+
+      // ── Toast animation style ────────────────────────────────────────
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes weaponToastIn {
+          from { opacity:0; transform:translateX(40px); }
+          to   { opacity:1; transform:translateX(0); }
+        }
+        @keyframes weaponIconPulse {
+          from { transform: scale(1);   filter: drop-shadow(0 0 4px #ff2020); }
+          to   { transform: scale(1.2); filter: drop-shadow(0 0 12px #ff2020); }
+        }
+        .cctv-weapon-overlay {
+          position:absolute; top:0; left:0; width:100%; height:100%;
+          pointer-events:none; z-index:10;
+        }
+      `;
+      document.head.appendChild(style);
+
+      // ── Inject overlay canvas into each camera tile ──────────────────
+      function injectOverlay(cam) {
+        if (document.getElementById('cctv-weapon-ov-' + cam.id)) return;
+        const tile = document.getElementById('cctv-tile-' + cam.id);
+        if (!tile) return;
+        const feed   = tile.querySelector('.cctv-feed');
+        const target = feed || tile;
+        target.style.position = 'relative';
+        const canvas = document.createElement('canvas');
+        canvas.id        = 'cctv-weapon-ov-' + cam.id;
+        canvas.className = 'cctv-weapon-overlay';
+        const vid  = tile.querySelector('video');
+        const refW = vid ? vid.offsetWidth  : (feed ? feed.offsetWidth  : 300);
+        const refH = vid ? vid.offsetHeight : (feed ? feed.offsetHeight : 150);
+        canvas.width  = refW || 300;
+        canvas.height = refH || 150;
+        canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;';
+        target.appendChild(canvas);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => {
+            const c  = document.getElementById('cctv-weapon-ov-' + cam.id);
+            if (!c) { ro.disconnect(); return; }
+            const v2 = tile.querySelector('video');
+            c.width  = v2 ? v2.offsetWidth  : c.parentElement.offsetWidth  || 300;
+            c.height = v2 ? v2.offsetHeight : c.parentElement.offsetHeight || 150;
+          });
+          ro.observe(target);
+        }
+      }
+
+      // ── Per-camera ONNX scan ─────────────────────────────────────────
+      async function weaponScan(cam) {
+        const v = cam.videoEl || document.getElementById('cctv-video-' + cam.id);
+        if (!v || v.readyState < 2 || v.videoWidth === 0) return;
+
+        const session = await getSession();
+        if (!session) return; // model not loaded yet
+
+        try {
+          const inputTensor = preprocess(v);
+          const feeds  = { [session.inputNames[0]]: inputTensor };
+          const result = await session.run(feeds);
+          const rawOut = result[session.outputNames[0]];
+
+          const predictions = postprocess(rawOut);
+
+          // Always inject overlay then draw (clears if empty)
+          injectOverlay(cam);
+          drawWeaponBoxes(cam, predictions, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE);
+          updateWeaponBar(cam, predictions);  // ← live % every frame
+
+          // ── Consecutive-frame confirmation (prevents false "dummy" triggers) ──
+          const state = getState(cam);
+          state.totalFrames++;
+          const now  = Date.now();
+          const best = predictions[0]; // already sorted by confidence in postprocess
+
+          if (best && best.confidence >= WEAPON_CONF_MIN) {
+            state.consecutiveHits++;
+          } else {
+            state.consecutiveHits = 0; // reset on any clean frame
+          }
+
+          // Only trigger if:
+          //  1) Past the warmup period (first N frames ignored — model output unstable)
+          //  2) Detection sustained for WEAPON_CONSEC_MIN consecutive frames (~0.5s)
+          //  3) Debounce window elapsed since last alert
+          const warmedUp    = state.totalFrames > WEAPON_WARMUP_FRAMES;
+          const sustained   = state.consecutiveHits >= WEAPON_CONSEC_MIN;
+          const debounceOk  = (now - state.lastTrigger) > WEAPON_DEBOUNCE;
+
+          if (warmedUp && sustained && debounceOk && best) {
+            state.lastTrigger = now;
+            state.consecutiveHits = 0;          // reset after trigger
+            playUrgentWeaponSiren();             // ← loud + fast weapon siren
+            triggerWeaponAlert(cam, best, null);
+          }
+
+        } catch (e) {
+          // Silently clear stale boxes — don't disrupt other detectors
+          cam.weaponTracks?.clear();
+          const ov = document.getElementById('cctv-weapon-ov-' + cam.id);
+          if (ov) ov.getContext('2d').clearRect(0, 0, ov.width, ov.height);
+          updateWeaponBar(cam, []); // clear bar on error
+        }
+      }
+
+      // ── Hook into existing CCTV camera loop ─────────────────────────
+      function startWeaponLoops() {
+        // Preload model as soon as DOM is ready
+        getSession();
+
+        const checkCameras = setInterval(() => { // fast
+          const videos = document.querySelectorAll('[id^="cctv-video-"]');
+          if (videos.length === 0) return;
+
+          videos.forEach(video => {
+            const camId = video.id.replace('cctv-video-', '');
+            if (weaponState[camId]?._loopRunning) return;
+
+            const cam = {
+              id: camId,
+              videoEl: video,
+              name: document.querySelector('#cctv-tile-' + camId + ' .cctv-cam-name')
+                ?.textContent?.trim() || ('Camera ' + camId)
+            };
+
+            weaponState[camId] = weaponState[camId] || {};
+            weaponState[camId]._loopRunning     = true;
+            weaponState[camId].lastTrigger       = 0;
+            weaponState[camId].consecutiveHits   = 0;
+            weaponState[camId].totalFrames       = 0;
+
+            (async function loop() {
+              await weaponScan(cam);
+              setTimeout(loop, WEAPON_SCAN_MS);
+            })();
+
+            console.log('[WEAPON] ✅ YOLO11 local scan loop started for', cam.name);
+          });
+        }, 500);
+      }
+
+      // ── Boot & Audio Pre-warm ───────────────────────────────────────
+      function initWeaponSystem() {
+        startWeaponLoops();
+        
+        // Resume AudioContext on first user interaction to bypass browser blocks
+        const resumeAudio = () => {
+          if (!_wSirenCtx) _wSirenCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (_wSirenCtx.state === 'suspended') _wSirenCtx.resume();
+          window.removeEventListener('click', resumeAudio);
+          window.removeEventListener('keydown', resumeAudio);
+          console.log('[WEAPON] 🔊 AudioContext pre-warmed and ready');
+        };
+        window.addEventListener('click', resumeAudio);
+        window.addEventListener('keydown', resumeAudio);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initWeaponSystem);
+      } else {
+        setTimeout(initWeaponSystem, 300);
+      }
+
+      console.log('[WEAPON] ✅ YOLO11 ONNX weapon detection loaded — local inference, no API key required');
+    })();
+  </script>
+
+  <!-- ═══ SEISMIC MONITOR — Real-Time WebSocket ═══ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ── Config ──────────────────────────────────────────────────────
+      const WS_URL = 'wss://www.seismicportal.eu/standing_order/websocket';
+      const INDIA_LAT_MIN = 6, INDIA_LAT_MAX = 38;
+      const INDIA_LON_MIN = 67, INDIA_LON_MAX = 98;
+      const ALERT_MAG = 4.0;   // trigger siren above this
+      const SIREN_MAG = 5.5;   // extra-loud siren above this
+      const MAX_FEED = 5;
+      const RECONNECT_MS = 5000;
+
+      // ── State ────────────────────────────────────────────────────────
+      let userLat = null, userLon = null;
+      let ws = null, wsAlive = false;
+      let recentQuakes = [];
+      let lastAlertId = null;
+      let quakeSirenCtx = null;
+      let quakeSirenActive = false;
+
+      // ── GPS ──────────────────────────────────────────────────────────
+      function initLocation() {
+        const line = document.getElementById('seismicLocationLine');
+        if (!navigator.geolocation) {
+          if (line) line.textContent = '📍 GPS not available — using India centre';
+          userLat = 20.5937; userLon = 78.9629;
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            userLat = pos.coords.latitude;
+            userLon = pos.coords.longitude;
+            if (line) line.innerHTML =
+              '📍 Your location: <strong style="color:#00d4ff">' +
+              userLat.toFixed(3) + '°N, ' + userLon.toFixed(3) + '°E</strong>' +
+              ' &nbsp;|&nbsp; Monitoring India region 24/7';
+          },
+          () => {
+            userLat = 20.5937; userLon = 78.9629; // India centre fallback
+            if (line) line.innerHTML = '📍 Location unavailable — monitoring all India';
+          },
+          { timeout: 8000, maximumAge: 60000 }
+        );
+      }
+
+      // ── Haversine distance (km) ──────────────────────────────────────
+      function haversine(lat1, lon1, lat2, lon2) {
+        const R = 6371, toRad = x => x * Math.PI / 180;
+        const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      // ── Magnitude level helpers ──────────────────────────────────────
+      function magLevel(mag) {
+        if (mag >= 6.0) return 'critical';
+        if (mag >= 5.0) return 'high';
+        if (mag >= 4.0) return 'medium';
+        return 'low';
+      }
+      function magColor(mag) {
+        if (mag >= 6.0) return '#ff3030';
+        if (mag >= 5.0) return '#ff7800';
+        if (mag >= 4.0) return '#ffc107';
+        return '#4caf50';
+      }
+
+      // ── LOUD earthquake siren (different from fire siren) ────────────
+      function playQuakeSiren(mag) {
+        try {
+          if (!quakeSirenCtx) quakeSirenCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (quakeSirenCtx.state === 'suspended') quakeSirenCtx.resume();
+          quakeSirenActive = true;
+
+          // Visual flash — orange for quake
+          for (let i = 0; i < 4; i++) {
+            setTimeout(() => {
+              const ring = document.createElement('div');
+              ring.className = 'siren-ring';
+              ring.style.borderColor = '#f97316';
+              ring.style.right = (80 + i * 10) + 'px';
+              document.body.appendChild(ring);
+              setTimeout(() => ring.remove(), 900);
+            }, i * 150);
+          }
+
+          let count = 0;
+          const MAX_BEEPS = mag >= 6.0 ? 40 : mag >= 5.0 ? 25 : 15;
+
+          (function quakeBeep() {
+            if (!quakeSirenActive || count >= MAX_BEEPS) return;
+            count++;
+            const ctx = quakeSirenCtx;
+            const now = ctx.currentTime;
+
+            // Compressor for max volume
+            const comp = ctx.createDynamicsCompressor();
+            comp.threshold.value = -4; comp.ratio.value = 5;
+            comp.connect(ctx.destination);
+            const master = ctx.createGain();
+            master.gain.setValueAtTime(1.0, now);
+            master.connect(comp);
+
+            // Tone 1 — deep rumble sweep (earthquake-feel)
+            const o1 = ctx.createOscillator();
+            const g1 = ctx.createGain();
+            o1.type = 'sawtooth';
+            o1.frequency.setValueAtTime(220, now);
+            o1.frequency.exponentialRampToValueAtTime(110, now + 0.4);
+            g1.gain.setValueAtTime(0.7, now);
+            g1.gain.linearRampToValueAtTime(0, now + 0.45);
+            o1.connect(g1); g1.connect(master);
+
+            // Tone 2 — high warning klaxon
+            const o2 = ctx.createOscillator();
+            const g2 = ctx.createGain();
+            o2.type = 'square';
+            o2.frequency.setValueAtTime(1100, now);
+            o2.frequency.exponentialRampToValueAtTime(550, now + 0.4);
+            g2.gain.setValueAtTime(0.5, now);
+            g2.gain.linearRampToValueAtTime(0, now + 0.45);
+            o2.connect(g2); g2.connect(master);
+
+            // Tone 3 — mid punch
+            const o3 = ctx.createOscillator();
+            const g3 = ctx.createGain();
+            o3.type = 'sine';
+            o3.frequency.setValueAtTime(440, now);
+            g3.gain.setValueAtTime(0.6, now);
+            g3.gain.linearRampToValueAtTime(0, now + 0.15);
+            o3.connect(g3); g3.connect(master);
+
+            o1.start(now); o1.stop(now + 0.5);
+            o2.start(now); o2.stop(now + 0.5);
+            o3.start(now); o3.stop(now + 0.18);
+
+            setTimeout(quakeBeep, 520);
+          })();
+        } catch (e) { console.warn('[SEISMIC] Siren error:', e.message); }
+      }
+
+      function stopQuakeSiren() { quakeSirenActive = false; }
+
+      // ── Show alert box ───────────────────────────────────────────────
+      function showAlert(quake) {
+        const box = document.getElementById('seismicAlertBox');
+        const mag = quake.mag;
+        const level = magLevel(mag);
+        if (!box) return;
+
+        box.className = 'seismic-alert-box show ' + level;
+        document.getElementById('seismicAlertMag').textContent = mag.toFixed(1);
+        document.getElementById('seismicAlertLoc').textContent = quake.location || 'Unknown location';
+        document.getElementById('seismicAlertLevel').textContent = level.toUpperCase();
+
+        const dist = (userLat && userLon)
+          ? haversine(userLat, userLon, quake.lat, quake.lon)
+          : null;
+        let distText = dist ? '📏 ' + Math.round(dist) + ' km from your location' : '📏 Distance unknown';
+        if (dist) {
+          if (dist <= 100) distText += ' — ⚠️ VERY CLOSE';
+          else if (dist <= 300) distText += ' — nearby';
+          else if (dist <= 600) distText += ' — regional';
+          else distText += ' — distant';
+        }
+        document.getElementById('seismicAlertDist').textContent = distText;
+
+        const depth = quake.depth ? quake.depth.toFixed(0) + ' km depth' : '';
+        const time = new Date(quake.time).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('seismicAlertMeta').textContent = time + (depth ? ' · ' + depth : '');
+      }
+
+      // ── Update feed list ─────────────────────────────────────────────
+      function updateFeed() {
+        const list = document.getElementById('seismicFeedList');
+        if (!list) return;
+        if (recentQuakes.length === 0) {
+          list.innerHTML = '<div class="seismic-feed-empty">No earthquakes detected yet</div>';
+          return;
+        }
+        list.innerHTML = recentQuakes.slice(0, MAX_FEED).map(q => {
+          const level = magLevel(q.mag);
+          const time = new Date(q.time).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          const dist = (userLat && userLon)
+            ? Math.round(haversine(userLat, userLon, q.lat, q.lon)) + ' km'
+            : '';
+          return `<div class="seismic-feed-item">
+          <div class="seismic-feed-mag ${level}" style="color:${magColor(q.mag)}">${q.mag.toFixed(1)}</div>
+          <div class="seismic-feed-loc" title="${q.location}">${q.location}</div>
+          ${dist ? `<div style="font-size:10px;color:#00d4ff;min-width:45px;text-align:right;">${dist}</div>` : ''}
+          <div class="seismic-feed-time">${time}</div>
+        </div>`;
+        }).join('');
+      }
+
+      // ── Process incoming quake ───────────────────────────────────────
+      function processQuake(data) {
+        try {
+          const props = data.data?.properties || data.properties;
+          if (!props) return;
+
+          const lat = parseFloat(props.lat || props.latitude || 0);
+          const lon = parseFloat(props.lon || props.longitude || 0);
+          const mag = parseFloat(props.mag || props.magnitude || 0);
+          const loc = props.flynn_region || props.place || props.description || 'India Region';
+          const dep = parseFloat(props.depth || 0);
+          const time = props.time || new Date().toISOString();
+          const id = props.unid || props.id || (lat + '' + lon + '' + time);
+
+          // Filter for India bounding box
+          const inIndia = lat >= INDIA_LAT_MIN && lat <= INDIA_LAT_MAX &&
+            lon >= INDIA_LON_MIN && lon <= INDIA_LON_MAX;
+          if (!inIndia) return;
+
+          console.log('[SEISMIC] 🌍 India quake detected! Mag:', mag, 'Loc:', loc);
+
+          const quake = { mag, lat, lon, location: loc, depth: dep, time, id };
+
+          // Add to feed (avoid duplicates)
+          if (!recentQuakes.find(q => q.id === id)) {
+            recentQuakes.unshift(quake);
+            if (recentQuakes.length > MAX_FEED) recentQuakes.pop();
+          }
+          updateFeed();
+
+          // ── Distance-aware trigger logic ──────────────────────────
+          // Only alert if earthquake is actually dangerous FOR YOUR location
+          const distKm = (userLat && userLon)
+            ? haversine(userLat, userLon, lat, lon)
+            : 9999;
+
+          // Minimum magnitude needed based on distance from user
+          let minMagForAlert;
+          if (distKm <= 100) minMagForAlert = 3.0;  // very close — even small quakes
+          else if (distKm <= 300) minMagForAlert = 4.5;  // nearby — moderate quakes
+          else if (distKm <= 600) minMagForAlert = 5.5;  // regional — strong quakes
+          else minMagForAlert = 6.5;  // far away — major quakes only
+
+          const shouldAlert = mag >= minMagForAlert && id !== lastAlertId;
+
+          console.log('[SEISMIC] Mag:', mag, '| Dist:', Math.round(distKm) + 'km',
+            '| Min needed:', minMagForAlert, '| Alert:', shouldAlert);
+
+          if (shouldAlert) {
+            lastAlertId = id;
+            showAlert(quake);
+
+            // 🚨 Trigger hotel-wide siren + emergency system
+            playQuakeSiren(mag);
+            if (typeof window.cctvActivateSiren === 'function') window.cctvActivateSiren();
+            if (typeof triggerEmergency === 'function') triggerEmergency('earthquake');
+            // Flash seismic threat chip
+            const qChip = document.getElementById('chipQuake');
+            if (qChip) { qChip.classList.add('active'); setTimeout(() => qChip.classList.remove('active'), 20000); }
+
+            console.warn('[SEISMIC] 🚨 ALERT! Mag', mag, 'at', loc,
+              '— only', Math.round(distKm) + 'km from you');
+          }
+        } catch (e) {
+          console.warn('[SEISMIC] Parse error:', e.message);
+        }
+      }
+
+      // ── WebSocket connection ─────────────────────────────────────────
+      function setWsPill(state, text) {
+        const pill = document.getElementById('seismicWsPill');
+        const dot = document.getElementById('seismicWsDot');
+        const txt = document.getElementById('seismicWsText');
+        if (!pill) return;
+        pill.className = 'seismic-ws-pill ' + state;
+        if (dot) { dot.className = 'seismic-ws-dot' + (state === 'connected' ? ' pulse' : ''); }
+        if (txt) txt.textContent = text;
+      }
+
+      function connectWS() {
+        if (ws) { try { ws.close(); } catch (_) { } }
+        setWsPill('', 'Connecting…');
+
+        try {
+          ws = new WebSocket(WS_URL);
+        } catch (e) {
+          setWsPill('error', 'WS Failed');
+          setTimeout(connectWS, RECONNECT_MS);
+          return;
+        }
+
+        ws.onopen = () => {
+          wsAlive = true;
+          setWsPill('connected', '🟢 Live — India Watch');
+          console.log('[SEISMIC] ✅ WebSocket connected');
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            processQuake(data);
+          } catch (e) {
+            // ignore non-JSON heartbeats
+          }
+        };
+
+        ws.onerror = () => {
+          setWsPill('error', '🔴 Connection Error');
+        };
+
+        ws.onclose = () => {
+          wsAlive = false;
+          setWsPill('error', '🔴 Disconnected — Reconnecting…');
+          console.warn('[SEISMIC] WebSocket closed — retrying in', RECONNECT_MS, 'ms');
+          setTimeout(connectWS, RECONNECT_MS);
+        };
+      }
+
+      // ── Boot ─────────────────────────────────────────────────────────
+      function init() {
+        initLocation();
+        connectWS();
+        updateFeed();
+        console.log('[SEISMIC] ✅ Seismic Monitor initialised — watching India region');
+      }
+
+      // Wait for DOM
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        setTimeout(init, 500); // slight delay so CCTV boots first
+      }
+
+      // Expose stop function globally
+      window.stopQuakeSiren = stopQuakeSiren;
+    })();
+  </script>
+
+  <!-- CCTV Snapshot Modal -->
+  <div id="cctvSnapshotModal">
+    <div class="cctv-snap-box">
+      <button class="cctv-snap-close" onclick="cctvCloseSnap()"><i class="fas fa-times"></i></button>
+      <h3 id="cctvSnapTitle" style="font-size:15px;margin:0;">🔥 Fire Detected</h3>
+      <img id="cctvSnapImg" src="" alt="Snapshot">
+      <p id="cctvSnapMeta" style="font-size:11px;color:#6b7280;margin-top:8px;"></p>
+    </div>
+  </div>
+
+</body>
+
+</html>

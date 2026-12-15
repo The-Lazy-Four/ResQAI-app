@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+.next/
+*.apk
+
+# Misc
+.cache/
+temp/
+tmp/
+*.swp
+*.swo
+*~
+
+# Large Media Data Output
+public/frames/
+private-models/*.pt
+!private-models/.gitkeep
+
+
+
+
+GOOGLE_SETUP.Media

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ResQAI - India Emergency Intelligence System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/mobile.css" />
+    <link rel="stylesheet" href="/styles/cool-ui.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        body {
+            background-color: #0a0e14;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 83, 82, 0.08) 0%, rgba(10, 14, 20, 0) 70%);
+        }
+
+        .wireframe-bg {
+            background-image: linear-gradient(rgba(171, 137, 134, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(171, 137, 134, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#dfe2eb",
+                        "outline-variant": "#5b403e",
+                        "outline": "#ab8986",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "on-error": "#690005",
+                        "surface-variant": "#31353c",
+                        "primary-fixed-dim": "#ffb3ae",
+                        "on-secondary-container": "#00566b",
+                        "error": "#ffb4ab",
+                        "on-background": "#dfe2eb",
+                        "surface-bright": "#353940",
+                        "surface-container-high": "#262a31",
+                        "secondary": "#a6e6ff",
+                        "tertiary-fixed": "#f0dbff",
+                        "secondary-fixed": "#b7eaff",
+                        "on-surface-variant": "#e4beba",
+                        "surface-container-low": "#181c22",
+                        "on-tertiary": "#490080",
+                        "inverse-surface": "#dfe2eb",
+                        "on-primary-fixed-variant": "#930014",
+                        "on-primary": "#68000b",
+                        "secondary-fixed-dim": "#4cd6ff",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "primary-container": "#ff5352",
+                        "surface-dim": "#10141a",
+                        "on-primary-container": "#5c0008",
+                        "surface-container": "#1c2026",
+                        "background": "#10141a",
+                        "on-secondary": "#003543",
+                        "surface-container-lowest": "#0a0e14",
+                        "secondary-container": "#14d1ff",
+                        "surface-container-highest": "#31353c",
+                        "on-primary-fixed": "#410004",
+                        "tertiary-container": "#b76dff",
+                        "surface-tint": "#ffb3ae",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#001f28",
+                        "inverse-primary": "#ba1724",
+                        "tertiary": "#ddb7ff",
+                        "primary-fixed": "#ffdad7",
+                        "on-tertiary-fixed": "#2c0051",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#10141a",
+                        "inverse-on-surface": "#2d3137",
+                        "on-tertiary-container": "#400071",
+                        "primary": "#ffb3ae",
+                        "on-secondary-fixed-variant": "#004e60"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container mobile-module-selection cool-ui">
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 rounded-b-[20px] bg-slate-900/40 backdrop-blur-xl shadow-[0_0_40px_rgba(255,77,77,0.1)]">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-4">
+            <div class="flex items-center gap-8">
+                <span
+                    class="text-2xl font-black tracking-tighter text-red-500 font-['Space_Grotesk'] bg-gradient-to-r from-primary-container to-primary bg-clip-text text-transparent">ResQAI</span>
+
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 px-3 py-1 bg-white/5 rounded-full border border-white/10">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80">System
+                        Active</span>
+                </div>
+
+                <a href="/pages/auth.html" title="Edit Profile"
+                    class="block h-10 w-10 rounded-full border border-outline-variant/30 overflow-hidden hover:scale-105 transition-transform cursor-pointer">
+                    <img class="w-full h-full object-cover" alt="User Profile"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-KR31NXUV7lpu3uGC7D_DPZrm5pj7SX3Rz-gDS79s3g8E-8qj7wiDyBI10HsW7ymP7l159OuRODWX_9XX_yYged_x-YR61fxzpF1hDiJJ4muCXtfJGJm_W2DEsurx6uaC3HffyMcbIwCaf1-4_0oDFAuma3jeLEpM9_vWoZSu3aRU6vP4tUFsuatIqJTwhoL6YFsOraJZt0bEmOWjUAxWWNE-jvaSwPO-xAl_1j6j9S_HT_sIoZ0sOU2gkkcm9_cy63WfYwpay88" />
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="relative pt-32">
+        <!-- Background Elements -->
+        <div class="fixed inset-0 wireframe-bg -z-10 opacity-30 pointer-events-none"></div>
+        <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full h-full hero-gradient -z-10 pointer-events-none"></div>
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-8 pt-16 pb-8 text-center">
+            <div
+                class="inline-block px-4 py-1 mb-6 rounded-full bg-surface-container-high border border-outline-variant/20">
+                <span class="text-[10px] font-label uppercase tracking-[0.3em] text-primary">Priority Alpha
+                    Protocol</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-headline font-bold tracking-tighter text-on-surface mb-8 leading-none">
+                Intelligent Safety.<br />
+                <span
+                    class="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">Real-Time
+                    Protection.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-on-surface-variant leading-relaxed mb-8 opacity-80">
+                Next-generation emergency orchestration. ResQAI synchronizes tactical response with artificial
+                intelligence to mitigate crisis before it escalates.
+            </p>
+
+        </section>
+        <!-- Main Cards Grid -->
+        <section class="max-w-7xl mx-auto px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Guest Portal (Red) -->
+                <div
+                    class="group relative glass-card p-10 rounded-lg border border-outline-variant/10 hover:border-primary/40 transition-all duration-500 hover:-translate-y-2">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div
+                            class="w-16 h-16 mb-8 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                            <span class="material-symbols-outlined text-primary text-4xl"
+                                style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+                        </div>
+                        <h3 class="text-2xl font-headline font-bold text-on-surface mb-4">Guest / Visitor Crisis Portal
+                        </h3>
+                        <p class="text-on-surface-variant/70 mb-10 text-sm leading-relaxed">Immediate SOS activation and
+                            evacuation guidance for transient populations and temporary site visitors.</p>
+                        <button onclick="window.location.href='/pages/guest-crisis-portal.html'"
+                            class="w-full mt-auto py-4 bg-primary-container text-on-primary-container font-label font-bold uppercase tracking-widest rounded-lg transition-transform active:scale-95 group-hover:shadow-[0_10px_20px_rgba(255,83,82,0.2)]">
+                            LAUNCH PORTAL
+                        </button>
+                    </div>
+                </div>
+                <!-- Hotel Management (Blue) -->
+                <div
+                    class="group relative glass-card p-10 rounded-lg border border-outline-variant/10 hover:border-secondary/40 transition-all duration-500 hover:-translate-y-2">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div
+                            class="w-16 h-16 mb-8 rounded-2xl bg-secondary/10 flex items-center justify-center border border-secondary/20">
+                            <span class="material-symbols-outlined text-secondary text-4xl"
+                                style="font-variation-settings: 'FILL' 1;">apartment</span>
+                        </div>
+                        <h3 class="text-2xl font-headline font-bold text-on-surface mb-4">Hotel / Resort Management</h3>
+                        <p class="text-on-surface-variant/70 mb-10 text-sm leading-relaxed">Integrated safety dashboard
+                            for large-scale hospitality environments. Manage room-by-room status in real-time.</p>
+                        <button onclick="window.location.href='/modules/echo-plus/wrapper.html'"
+                            class="w-full mt-auto py-4 bg-secondary-container text-on-secondary-container font-label font-bold uppercase tracking-widest rounded-lg transition-transform active:scale-95 group-hover:shadow-[0_10px_20px_rgba(20,209,255,0.2)]">
+                            GET STARTED
+                        </button>
+                    </div>
+                </div>
+                <!-- Custom Builder (Purple) -->
+                <div
+                    class="group relative glass-card p-10 rounded-lg border border-outline-variant/10 hover:border-tertiary/40 transition-all duration-500 hover:-translate-y-2">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-tertiary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div
+                            class="w-16 h-16 mb-8 rounded-2xl bg-tertiary/10 flex items-center justify-center border border-tertiary/20">
+                            <span class="material-symbols-outlined text-tertiary text-4xl"
+                                style="font-variation-settings: 'FILL' 1;">bento</span>
+                        </div>
+                        <h3 class="text-2xl font-headline font-bold text-on-surface mb-4">Custom Rescue Builder</h3>
+                        <p class="text-on-surface-variant/70 mb-10 text-sm leading-relaxed">Architect your own safety
+                            protocols. Modular AI logic to fit specific industrial or residential layouts.</p>
+                        <button onclick="window.location.href='/modules/rescue-builder/pages/custom-rescue-entry.html'"
+                            class="w-full mt-auto py-4 bg-tertiary-container text-on-tertiary-container font-label font-bold uppercase tracking-widest rounded-lg transition-transform active:scale-95 group-hover:shadow-[0_10px_20px_rgba(183,109,255,0.2)]">
+                            GET STARTED
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Features Row -->
+        <section class="max-w-7xl mx-auto px-8 py-24 mb-24">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="flex flex-col items-center text-center">
+                    <div class="mb-4 p-4 rounded-full bg-surface-container-high border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-secondary"
+                            style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+                    </div>
+                    <span class="font-headline font-bold text-on-surface mb-1">Real-time Alerts</span>
+                    <span class="text-xs text-on-surface-variant uppercase tracking-widest opacity-60">Zero-latency
+                        comms</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="mb-4 p-4 rounded-full bg-surface-container-high border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-tertiary"
+                            style="font-variation-settings: 'FILL' 1;">neurology</span>
+                    </div>
+                    <span class="font-headline font-bold text-on-surface mb-1">AI Analysis</span>
+                    <span class="text-xs text-on-surface-variant uppercase tracking-widest opacity-60">Pattern
+                        recognition</span>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                    <div class="mb-4 p-4 rounded-full bg-surface-container-high border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-on-surface"
+                            style="font-variation-settings: 'FILL' 1;">support_agent</span>
+                    </div>
+                    <span class="font-headline font-bold text-on-surface mb-1">24/7 Support</span>
+                    <span class="text-xs text-on-surface-variant uppercase tracking-widest opacity-60">Expert
+                        oversight</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ============================================
+         GLOBAL FOOTER
+         ============================================ -->
+    <link rel="stylesheet" href="/styles/footer.css">
+    <footer class="resq-footer">
+        <div class="resq-footer-container">
+            <!-- Column 1: Branding -->
+            <div class="resq-footer-col">
+                <div class="resq-footer-logo-container">
+                    <div class="resq-footer-logo-dot"></div>
+                    <span class="resq-footer-logo-text">ResQAI</span>
+                </div>
+                <div class="resq-footer-tagline">AI-Powered Emergency Response System</div>
+                <div class="resq-footer-desc">
+                    Built for the moments that decide everything. Instant AI-guided actions when it matters most.
+                </div>
+            </div>
+
+            <!-- Column 2: Platform Links -->
+            <div class="resq-footer-col">
+                <h4 class="resq-footer-heading">Platform</h4>
+                <a href="/modules/crisis-portal/pages/command-center.html" class="resq-footer-link">Command Center</a>
+                <a href="/pages/sql-module.html" class="resq-footer-link">Live Intel</a>
+                <a href="/pages/guest-crisis-portal.html" class="resq-footer-link">Deployment</a>
+                <a href="/pages/guest-crisis-portal.html" class="resq-footer-link">Signal Hub</a>
+                <a href="/pages/guest-crisis-portal.html" class="resq-footer-link">Archive</a>
+            </div>
+
+            <!-- Column 3: Resources -->
+            <div class="resq-footer-col">
+                <h4 class="resq-footer-heading">Resources</h4>
+                <a href="/pages/privacy-policy.html" class="resq-footer-link">Privacy Policy</a>
+                <a href="/pages/faq.html" class="resq-footer-link">FAQs</a>
+                <a href="#" class="resq-footer-link"
+                    onclick="(function() { const t = document.createElement('div'); t.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 18px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#4ade80;border-radius:8px;z-index:9999;'; t.textContent = '✅ System Status: Operational - All Systems Go'; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); })(); return false;">System
+                    Status</a>
+                <a href="/pages/module-guidance.html" class="resq-footer-link">Module Guidance</a>
+            </div>
+
+            <!-- Column 4: Contact / Info -->
+            <div class="resq-footer-col">
+                <h4 class="resq-footer-heading">System Info</h4>
+                <div class="resq-footer-info-item">Email: <span>support@resqai.org</span></div>
+                <div class="resq-footer-info-item">Version: <span>v2.0</span></div>
+                <div class="resq-footer-info-item">Location: <span>Global Node</span></div>
+            </div>
+        </div>
+
+        <div class="resq-footer-bottom">
+            <div class="resq-footer-copyright">
+                &copy; 2026 ResQAI. All rights reserved. Secure Backend Processing.
+            </div>
+            <div class="resq-footer-status">
+                <div class="resq-footer-status-dot"></div>
+                <span>All Systems Operational</span>
+            </div>
+        </div>
+    </footer>
+    <script src="/scripts/mobile-ui.js" defer></script>
+</body>
+
+</html>
